@@ -1,5 +1,10 @@
 # Changelog — skill-website-nate
 
+## 0.4.2 — 2026-12-20
+
+- Tambah `README.md` repo: pemasangan skill, isi repo, cakupan proyek, contoh penggunaan, alur ringkas, batas, dan skill terkait.
+
+
 ## 0.4.1 — 2026-12-20
 
 - Deskripsi skill dilengkapi: repo/URL live, bilingual ID/EN, 5 tema + shortcut T, responsif HP/tablet, prompt per menu, rute lengkap.
