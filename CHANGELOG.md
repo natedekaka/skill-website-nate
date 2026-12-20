@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.4.0 — 2026-12-20
+
+- Tambah `references/prompts-posting.md`: prompt siap pakai per menu (Kelas X, XI, XII, AI SMA, AI Umum, topik lainnya, kegiatan, terjemahan EN, revisi) plus template dasar dan variasi one-liner.
+- `SKILL.md` menautkan file prompt baru.
+
+
 ## 0.3.1 — 2026-12-20
 
 - Repo/URL default dikembalikan ke `natedekaka.github.io` (user site) → `https://natedekaka.github.io/` karena nama organisasi `informatika` sudah dipakai pihak lain.

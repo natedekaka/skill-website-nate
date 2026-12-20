@@ -119,6 +119,7 @@ Ikuti `references/posting-sop.md`. Ringkas:
 - Butuh format frontmatter/contoh: `references/konten-model.md` + `templates/`.
 - Butuh keputusan visual/komponen: `references/gaya-visual.md`.
 - Butuh langkah posting cepat/ceklist: `references/posting-sop.md`.
+- Butuh prompt siap pakai per menu (Kelas X/XI/XII/AI/Umum/kegiatan/EN/revisi): `references/prompts-posting.md`.
 - Butuh menulis/merapikan materi ajar SMA: skill `skill-agent-guru-informatika-sma`.
 
 ## Definisi selesai
