@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.3.0 — 2026-12-20
+
+- Repo/URL default diubah dari `natedekaka.github.io` (user site, root) menjadi `informatika.github.io` (project site) → `https://natedekaka.github.io/informatika.github.io/`.
+- Tambah catatan base path: `base: '/informatika.github.io'` + helper `withBase()` untuk semua tautan internal (`references/arsitektur.md`, `SKILL.md`).
+
+
 ## 0.2.0 — 2026-12-20
 
 - Dokumentasi standar baru dari proyek website: 5 tema pilihan (Terang, Kertas, Laut, Hutan, Gelap) + shortcut `T` + `localStorage` `site-theme` (`references/gaya-visual.md`, `references/arsitektur.md`).

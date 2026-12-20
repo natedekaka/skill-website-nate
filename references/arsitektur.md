@@ -11,16 +11,20 @@ Dokumen ini mengunci keputusan teknis. Untuk langkah scaffold/deploy detail, iku
 | Output | HTML statis di `dist/` |
 | Hosting | GitHub Pages |
 | CI/CD | GitHub Actions (`.github/workflows/pages.yml`) |
-| Repo | `natedekaka.github.io` (default) |
-| URL awal | `https://natedekaka.github.io/` |
+| Repo | `informatika.github.io` (default, project site) |
+| URL awal | `https://natedekaka.github.io/informatika.github.io/` |
 | Domain kustom | Belum. Nanti opsional via Cloudflare DNS |
+| Base path | `base: '/informatika.github.io'` di `astro.config.mjs` karena Pages menyajikan project site di subpath |
+
+### Catatan base path (project site)
+Karena repo bernama `informatika.github.io` bukan `<username>.github.io`, GitHub Pages menyajikannya di `https://natedekaka.github.io/informatika.github.io/`. Semua tautan internal wajib memakai helper `withBase()` dari `src/lib/i18n.ts` (atau `import.meta.env.BASE_URL`), jangan hardcode `/...` tanpa base.
 | Bahasa | Indonesia (`lang="id"`) |
 | Konten | Markdown + frontmatter di `content/` |
 
 ## 2. Struktur folder proyek (target)
 
 ```text
-natedekaka.github.io/
+informatika.github.io/
 ├── .github/workflows/pages.yml
 ├── content/
 │   ├── kegiatan/YYYY/MM/<slug>.md

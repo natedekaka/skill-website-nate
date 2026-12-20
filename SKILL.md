@@ -31,7 +31,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 - **Tagline:** Catatan AI, Informatika SMA, dan kegiatan mengajar.
 - **Pemilik:** Daniarsyah (Nate), Guru Informatika
 - **GitHub:** `natedekaka` (sudah terhubung di mesin ini)
-- **Repo/URL default:** `natedekaka.github.io` → `https://natedekaka.github.io/` (root). Ubah hanya jika pengguna meminta.
+- **Repo/URL default:** `informatika.github.io` → `https://natedekaka.github.io/informatika.github.io/` (project site; `base: '/informatika.github.io'` di Astro). Ubah hanya jika pengguna meminta.
 - **Domain:** belum dulu. Domain berbayar bisa ditambah nanti tanpa ubah konten.
 - **Bahasa:** Indonesia (default).
 - **Audiens:** siswa SMA, rekan guru, dan pembaca umum yang tertarik AI/Informatika.
@@ -62,7 +62,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 
 - **Stack:** Astro + Tailwind CSS (static site generation). Output HTML statis.
 - **Hosting:** GitHub Pages gratis via GitHub Actions (`pages.yml`).
-- **Repo:** `natedekaka.github.io` (default).
+- **Repo:** `informatika.github.io` (default, project site di bawah `natedekaka.github.io`).
 - **Konten:** file Markdown dengan frontmatter.
 - **Interaktivitas:** minimal (toggle tema, navigasi mobile, TOC) sebagai island seperlunya.
 - **Fitur:** RSS, sitemap, arsip kelas/topik/tag, SEO meta/OG, gambar responsif.
