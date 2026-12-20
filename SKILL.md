@@ -1,0 +1,127 @@
+---
+name: skill-website-nate
+description: >
+  Profil proyek & SOP desain-sampai-posting untuk website statis pribadi
+  "Catatan AI dan Informatika Nate" milik Daniarsyah (Nate), Guru Informatika.
+  Mengunci arsitektur (Astro + Tailwind SSG, Markdown di Git, GitHub Pages),
+  struktur halaman, model konten, gaya visual modern-terang-akademik, dan
+  aturan sumber untuk artikel Informatika SMA kelas X-XII plus materi AI
+  (SMA + Umum). Gunakan bila pengguna meminta: buat/kembangkan website Nate,
+  desain halaman/struktur situs Catatan AI dan Informatika Nate, menulis atau
+  memposting kegiatan/artikel ke website ini, menambah materi AI/Informatika
+  SMA ke situs, atau menyiapkan konten siap publish (file Markdown + cek lokal
+  + commit/push). Rujuk make-website-git untuk scaffold/deploy/QA teknis, dan
+  skill-agent-guru-informatika-sma untuk perapihan materi ajar SMA. Batas:
+  situs statis saja (tanpa backend/DB/login/CMS runtime/komentar dinamis) —
+  kebutuhan dinamis arahkan ke laravel-webapp. Jangan publish/push tanpa
+  persetujuan eksplisit. Triggers: skill-website-nate, website nate, catatan
+  ai dan informatika nate, posting kegiatan guru, artikel informatika sma,
+  artikel ai, blog nate, update website nate.
+---
+
+# Skill: skill-website-nate
+
+Skill ini adalah **profil proyek + SOP** untuk website pribadi Nate.
+Tujuannya: setiap pekerjaan desain → tulis → posting berjalan konsisten,
+tanpa menebak arsitektur, gaya, atau aturan sumber.
+
+## Identitas proyek (terkunci)
+
+- **Nama tampil situs:** Catatan AI dan Informatika Nate
+- **Tagline:** Catatan AI, Informatika SMA, dan kegiatan mengajar.
+- **Pemilik:** Daniarsyah (Nate), Guru Informatika
+- **GitHub:** `natedekaka` (sudah terhubung di mesin ini)
+- **Repo/URL default:** `natedekaka.github.io` → `https://natedekaka.github.io/` (root). Ubah hanya jika pengguna meminta.
+- **Domain:** belum dulu. Domain berbayar bisa ditambah nanti tanpa ubah konten.
+- **Bahasa:** Indonesia (default).
+- **Audiens:** siswa SMA, rekan guru, dan pembaca umum yang tertarik AI/Informatika.
+
+## Cakupan konten
+
+- **Kegiatan:** kegiatan mengajar/sekolah **dan** catatan personal lain (refleksi, dokumentasi, belajar).
+- **Artikel:** Informatika SMA **Kelas X, XI, XII** + **materi AI**.
+- **Cakupan AI:** **AI SMA + Umum**.
+  - *AI SMA*: dipetakan ke kelas X/XI/XII dan elemen yang relevan; sumber utama resmi Kemendikdasmen.
+  - *AI Umum*: catatan AI kekinian/umum (`kelas: "Umum"`), sumber primer/kredibel, wajib tanggal akses/versi karena cepat berubah.
+
+## Aturan keras
+
+1. **Informasikan dulu, eksekusi kemudian.** Sebelum membuat/mengubah file proyek website, push, deploy, atau tindakan yang berdampak publik, sampaikan rencana singkat dan tunggu persetujuan eksplisit.
+2. **Statis saja.** Tanpa backend runtime, database, login, komentar dinamis, atau CMS server. Konten = file Markdown di repo Git. Kebutuhan dinamis → arahkan ke `laravel-webapp`.
+3. **Jangan menyalin merek/aset orang lain.** Boleh meniru pola layout/teknik (mis. omarchy.org) sebagai referensi, tapi identitas visual/teks/aset harus milik Nate.
+4. **Verifikasi sebelum publish.** Build lokal lolos, frontmatter valid, link/gambar dicek, sumber artikel dicantumkan. Situs yang belum lolos cek lokal tidak dipush untuk publish.
+5. **Akurasi & sumber.** Jangan mengarang fakta, kutipan, atau kebijakan kurikulum.
+   - Prioritas sumber materi SMA: **resmi Kemendikdasmen/Kemendikbudristek** (CP, buku teks, dokumen kurikulum/modul resmi). Cantumkan nama dokumen, versi/tahun, URL.
+   - Sumber pelengkap: sumber luar yang kompatibel dan kekinian (dokumentasi resmi teknologi, rilis primer, jurnal/artikel kredibel) dengan atribusi.
+   - Untuk topik AI/teknologi cepat berubah: tulis **tanggal akses**, versi alat/model, dan batasi klaim pada yang bisa diverifikasi.
+   - Hal yang belum pasti ditandai `Perlu verifikasi`.
+6. **Bio & privasi.** Halaman Tentang: profesional utama (Guru Informatika). Personal singkat opsional (suami, ayah 3 anak) boleh ditampilkan sopan, tidak mendominasi. Jangan menampilkan data pribadi sensitif (alamat rumah, NIK, data anak, kontak privat) tanpa instruksi eksplisit.
+7. **Bahasa Indonesia.** Istilah teknis boleh Inggris bila lazim (AI, prompt, dataset, repository, deploy, dll.).
+
+## Arsitektur terkunci
+
+- **Stack:** Astro + Tailwind CSS (static site generation). Output HTML statis.
+- **Hosting:** GitHub Pages gratis via GitHub Actions (`pages.yml`).
+- **Repo:** `natedekaka.github.io` (default).
+- **Konten:** file Markdown dengan frontmatter.
+- **Interaktivitas:** minimal (toggle tema, navigasi mobile, TOC) sebagai island seperlunya.
+- **Fitur:** RSS, sitemap, arsip kelas/topik/tag, SEO meta/OG, gambar responsif.
+
+Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `make-website-git`.
+
+## Struktur halaman
+
+- `/` Beranda: hero singkat, pintasan Kelas X/XI/XII & topik AI, posting terbaru (kegiatan + artikel).
+- `/tentang/` Profil Daniarsyah (Nate), fokus profesional; personal singkat opsional.
+- `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
+- `/artikel/` daftar artikel; detail `/artikel/YYYY/MM/<slug>/`.
+- `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/` arsip per kelas.
+- `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
+- `/rss.xml`, sitemap, 404.
+
+## Model konten
+
+Gunakan template:
+- `templates/kegiatan-template.md`
+- `templates/artikel-template.md`
+
+Skema frontmatter dan contoh ada di `references/konten-model.md`.
+
+Ringkas:
+- **Kegiatan**: `title, date, description, jenis, tags, image?, draft`
+- **Artikel**: `title, date, description, kelas (X|XI|XII|Umum), elemen, topik, tags, sumber[], image?, draft`
+
+## Gaya visual
+
+Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visual.md`.
+- Latar off-white/putih, teks slate gelap, aksen biru/teal akademik.
+- Badge warna lembut per kelas (X/XI/XII/Umum/AI).
+- Sans modern untuk UI/isi; monospace untuk kode.
+- Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
+
+## Workflow desain → posting
+
+Ikuti `references/posting-sop.md`. Ringkas:
+1. **Tentukan niat**: kegiatan atau artikel? (artikel wajib: kelas/topik/sumber).
+2. **Rencanakan**: judul, slug, ringkasan, sumber/gambar. Sampaikan rencana bila diminta mengeksekusi.
+3. **Draft dari template**: buat file Markdown di path yang benar.
+4. **Tulis/rapikan**: isi konten. Untuk materi SMA gunakan `skill-agent-guru-informatika-sma` bila membantu; tetap verifikasi sumber.
+5. **Cek lokal**: frontmatter valid, tanggal/slug benar, gambar+alt, link, `npm run build` lolos.
+6. **Gerbang publish**: tunjukkan ringkasan perubahan; minta persetujuan sebelum `git push`.
+7. **Posting**: commit + push → GitHub Actions deploy.
+8. **Verifikasi live**: buka URL, cek halaman/listing/RSS; perbaiki dengan commit baru (rollback `git revert`).
+
+## Kapan membaca referensi
+
+- Butuh struktur teknis/route/deploy: `references/arsitektur.md` + skill `make-website-git`.
+- Butuh format frontmatter/contoh: `references/konten-model.md` + `templates/`.
+- Butuh keputusan visual/komponen: `references/gaya-visual.md`.
+- Butuh langkah posting cepat/ceklist: `references/posting-sop.md`.
+- Butuh menulis/merapikan materi ajar SMA: skill `skill-agent-guru-informatika-sma`.
+
+## Definisi selesai
+
+- Arsitektur/konten/gaya sesuai skill ini.
+- Draft punya frontmatter lengkap, sumber (untuk artikel), dan lolos cek lokal.
+- Tidak ada klaim tak terverifikasi tanpa label.
+- Tidak ada push/deploy tanpa persetujuan eksplisit pengguna.

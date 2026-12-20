@@ -1,0 +1,74 @@
+# SOP Desain → Posting — Catatan AI dan Informatika Nate
+
+## A. Alur cepat
+
+1. **Pilih tipe**: `kegiatan` atau `artikel`.
+2. **Tentukan metadata**:
+   - Kegiatan: judul, tanggal, jenis, ringkasan.
+   - Artikel: judul, tanggal, kelas (X/XI/XII/Umum), elemen, topik, ringkasan, sumber.
+3. **Siapkan path file**:
+   - `content/kegiatan/YYYY/MM/<slug>.md`
+   - `content/artikel/YYYY/MM/<slug>.md`
+4. **Salin template** dari `templates/`.
+5. **Tulis isi** dengan struktur yang disarankan.
+6. **Verifikasi** (lihat checklist).
+7. **Minta persetujuan** sebelum commit/push/deploy.
+8. **Push** ke branch utama → GitHub Actions deploy.
+9. **Cek live** dan catat perbaikan bila perlu.
+
+## B. Checklist sebelum publish
+
+### Konten
+- [ ] Judul jelas dan tidak clickbait.
+- [ ] `description` ringkas dan jujur.
+- [ ] Tanggal benar (ISO `YYYY-MM-DD`).
+- [ ] Slug/path rapi.
+- [ ] Isi sesuai struktur minimal.
+- [ ] Tidak ada data pribadi sensitif.
+
+### Artikel (tambahan)
+- [ ] `kelas` benar (`X/XI/XII/Umum`).
+- [ ] `topik` berisi `ai` bila artikel AI.
+- [ ] Sumber dicantumkan (nama + URL).
+- [ ] Sumber resmi Kemendikdasmen diprioritaskan untuk materi kurikulum SMA.
+- [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
+- [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.
+
+### Teknis
+- [ ] Frontmatter YAML valid.
+- [ ] Gambar ada, path benar, alt text bermakna.
+- [ ] Link tidak rusak (spot check).
+- [ ] Build lokal lolos (`npm run build`).
+- [ ] Tampilan dicek desktop + mobile.
+
+## C. Aturan sumber
+
+- **Resmi dulu**: Kemendikdasmen/Kemendikbudristek untuk CP/buku/modul kurikulum.
+- **Pelengkap kredibel**: dokumentasi resmi vendor/standar, jurnal, artikel tepercaya.
+- **AI cepat berubah**: catat "diakses pada" dan versi/fitur yang dicek.
+- **Tidak boleh**: mengarang sumber, mengutip fiktif, menyatakan rumor sebagai fakta.
+
+Format referensi sederhana:
+```md
+## Referensi
+- Nama dokumen/sumber. URL. (catatan: resmi/akses YYYY-MM-DD/versi)
+```
+
+## D. Git & publish
+
+Perintah contoh (setelah disetujui pengguna):
+```bash
+git add content/...
+git commit -m "content: tambah artikel ..."
+git push origin main
+```
+
+- Jangan push tanpa persetujuan eksplisit.
+- Setelah push, cek Actions hijau dan URL live.
+- Jika ada salah: perbaiki lalu commit baru; untuk rollback pakai `git revert`.
+
+## E. Peran skill terkait
+
+- `make-website-git`: scaffold proyek, struktur Astro, workflow Pages, QA teknis.
+- `skill-agent-guru-informatika-sma`: membantu menyusun materi/soal/LKPD Informatika SMA dengan standar kurikulum.
+- `skill-website-nate`: mengunci profil proyek ini (nama, gaya, struktur, aturan posting).
