@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.3.1 — 2026-12-20
+
+- Repo/URL default dikembalikan ke `natedekaka.github.io` (user site) → `https://natedekaka.github.io/` karena nama organisasi `informatika` sudah dipakai pihak lain.
+- Base path tidak dipakai lagi; helper `withBase()` tetap tersedia untuk kebutuhan project site di masa depan.
+
+
 ## 0.3.0 — 2026-12-20
 
 - Repo/URL default diubah dari `natedekaka.github.io` (user site, root) menjadi `informatika.github.io` (project site) → `https://natedekaka.github.io/informatika.github.io/`.
