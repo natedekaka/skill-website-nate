@@ -101,3 +101,8 @@ Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 - Tidak ada: login, database, komentar server, form backend, dashboard admin.
 - Fitur interaktif dibatasi pada kebutuhan UX statis (tema/nav/TOC/pencarian client-side opsional).
 - Bila butuh fitur dinamis, pindah/pecah ke proyek Laravel (`laravel-webapp`).
+
+## 9. Fitur Tema & Responsif (Standar Baru)
+
+- **Sistem Tema**: 5 pilihan tema (Terang, Kertas, Laut, Hutan, Gelap) dengan mekanisme token CSS (`--color-*`), tersimpan di `localStorage` (`site-theme`), tombol siklus `T` (klik atau shortcut keyboard `T`), dan script anti-flash di `<head>`.
+- **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi horizontal scroll di HP, serta elemen gambar/tabel/kode yang aman dan tidak overflow.

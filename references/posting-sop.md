@@ -39,7 +39,11 @@
 - [ ] Gambar ada, path benar, alt text bermakna.
 - [ ] Link tidak rusak (spot check).
 - [ ] Build lokal lolos (`npm run build`).
-- [ ] Tampilan dicek desktop + mobile.
+- [ ] Tampilan dicek desktop + tablet + HP (breakpoint <=980px, <=640px, <=420px).
+- [ ] Navigasi di HP bisa digeser horizontal dan tidak berantakan.
+- [ ] Gambar/tabel/kode tidak overflow di layar kecil.
+- [ ] Semua 5 tema (Terang, Kertas, Laut, Hutan, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
+- [ ] Shortcut `T` tidak mengganggu saat mengetik di input/textarea.
 
 ## C. Aturan sumber
 

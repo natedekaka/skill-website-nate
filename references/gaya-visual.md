@@ -73,3 +73,21 @@ Mode gelap opsional (fase lanjut). Default terang.
 - Animasi dekoratif berat.
 - Meniru identitas visual omarchy/brand lain.
 - Menampilkan data pribadi sensitif di halaman publik.
+
+## 8. Sistem Tema (Terintegrasi)
+
+Situs mendukung 5 tema yang dapat diganti pengguna via dropdown header atau menekan tombol `T`:
+1. **Terang** (Default, slate/teal bersih)
+2. **Kertas** (Warm paper, aksen amber)
+3. **Laut** (Soft blue, aksen blue)
+4. **Hutan** (Soft green, aksen green)
+5. **Gelap** (Dark slate, aksen teal)
+
+Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
+
+## 9. Responsivitas HP & Tablet
+
+- **Mobile-first & Fluid**: Ukuran font memakai `clamp()`, kontainer fleksibel, padding menyesuaikan layar kecil.
+- **Header & Navigasi**: Menu navigasi di HP dapat digeser secara horizontal (`overflow-x: auto`) agar tidak patah/turun berantakan.
+- **Media & Tabel**: Gambar, blok kode (`pre`), dan tabel otomatis mendukung *scroll* horizontal tanpa merusak layout halaman.
+- **Sentuhan**: Tombol dan elemen interaktif dirancang ramah sentuh (tinggi minimum ~40–44px).

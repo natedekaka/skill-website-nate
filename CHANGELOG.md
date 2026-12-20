@@ -1,5 +1,12 @@
 # Changelog — skill-website-nate
 
+## 0.2.0 — 2026-12-20
+
+- Dokumentasi standar baru dari proyek website: 5 tema pilihan (Terang, Kertas, Laut, Hutan, Gelap) + shortcut `T` + `localStorage` `site-theme` (`references/gaya-visual.md`, `references/arsitektur.md`).
+- Checklist responsif: uji tablet/HP (<=980px, <=640px, <=420px), navigasi scroll horizontal, media/tabel/kode tidak overflow (`references/posting-sop.md`).
+- Aturan visual di `SKILL.md` diperluas: wajib tema + uji responsif untuk proyek berikutnya.
+
+
 ## 0.1.0 — 2026-12-20
 
 - Rilis awal skill profil proyek untuk website "Catatan AI dan Informatika Nate".

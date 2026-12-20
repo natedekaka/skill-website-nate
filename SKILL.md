@@ -98,6 +98,8 @@ Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visu
 - Badge warna lembut per kelas (X/XI/XII/Umum/AI).
 - Sans modern untuk UI/isi; monospace untuk kode.
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
+- **Tema**: sediakan pemilih tema berbasis token CSS (minimal terang + gelap; standar proyek Nate: Terang, Kertas, Laut, Hutan, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`.
+- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav bisa digeser horizontal; gambar/tabel/kode tidak overflow.
 
 ## Workflow desain → posting
 
