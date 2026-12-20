@@ -1,5 +1,10 @@
 # Changelog — skill-website-nate
 
+## 0.4.1 — 2026-12-20
+
+- Deskripsi skill dilengkapi: repo/URL live, bilingual ID/EN, 5 tema + shortcut T, responsif HP/tablet, prompt per menu, rute lengkap.
+
+
 ## 0.4.0 — 2026-12-20
 
 - Tambah `references/prompts-posting.md`: prompt siap pakai per menu (Kelas X, XI, XII, AI SMA, AI Umum, topik lainnya, kegiatan, terjemahan EN, revisi) plus template dasar dan variasi one-liner.

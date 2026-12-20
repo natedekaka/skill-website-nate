@@ -2,21 +2,32 @@
 name: skill-website-nate
 description: >
   Profil proyek & SOP desain-sampai-posting untuk website statis pribadi
-  "Catatan AI dan Informatika Nate" milik Daniarsyah (Nate), Guru Informatika.
-  Mengunci arsitektur (Astro + Tailwind SSG, Markdown di Git, GitHub Pages),
-  struktur halaman, model konten, gaya visual modern-terang-akademik, dan
-  aturan sumber untuk artikel Informatika SMA kelas X-XII plus materi AI
-  (SMA + Umum). Gunakan bila pengguna meminta: buat/kembangkan website Nate,
-  desain halaman/struktur situs Catatan AI dan Informatika Nate, menulis atau
+  "Catatan AI dan Informatika Nate" milik Daniarsyah (Nate), Guru Informatika,
+  di repo natedekaka.github.io (live: https://natedekaka.github.io/).
+  Mengunci arsitektur (Astro + Tailwind SSG, Markdown di Git, GitHub Actions
+  → GitHub Pages), struktur halaman (beranda, tentang, artikel, kegiatan,
+  arsip Kelas X/XI/XII, topik termasuk AI, RSS, sitemap, 404), model konten
+  dua koleksi (kegiatan & artikel) dengan skema frontmatter terverifikasi,
+  gaya visual modern-terang-akademik, 5 tema pilihan (Terang, Kertas, Laut,
+  Hutan, Gelap; tersimpan di localStorage, shortcut T), layout responsif
+  HP/tablet (<=980px, <=640px, <=420px), situs dwibahasa Indonesia/Inggris
+  (/en/... dengan toggle ID|EN), serta aturan sumber untuk artikel
+  Informatika SMA kelas X-XII dan materi AI (AI SMA + AI Umum, kelas "Umum").
+  Menyediakan template kegiatan/artikel dan prompt siap pakai per menu
+  (Kelas X, XI, XII, AI SMA, AI Umum, topik lain, kegiatan, EN, revisi).
+  Gunakan bila pengguna meminta: buat/kembangkan website Nate, desain
+  halaman/struktur situs Catatan AI dan Informatika Nate, menulis atau
   memposting kegiatan/artikel ke website ini, menambah materi AI/Informatika
-  SMA ke situs, atau menyiapkan konten siap publish (file Markdown + cek lokal
-  + commit/push). Rujuk make-website-git untuk scaffold/deploy/QA teknis, dan
+  SMA ke situs, menyiapkan konten siap publish (file Markdown + cek lokal +
+  commit/push), menerjemahkan konten ke EN, atau mengubah tema/responsivitas
+  situs. Rujuk make-website-git untuk scaffold/deploy/QA teknis, dan
   skill-agent-guru-informatika-sma untuk perapihan materi ajar SMA. Batas:
   situs statis saja (tanpa backend/DB/login/CMS runtime/komentar dinamis) —
   kebutuhan dinamis arahkan ke laravel-webapp. Jangan publish/push tanpa
   persetujuan eksplisit. Triggers: skill-website-nate, website nate, catatan
   ai dan informatika nate, posting kegiatan guru, artikel informatika sma,
-  artikel ai, blog nate, update website nate.
+  artikel ai, blog nate, update website nate, tema website, responsive
+  website, versi inggris website.
 ---
 
 # Skill: skill-website-nate
