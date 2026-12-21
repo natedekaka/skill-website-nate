@@ -11,7 +11,9 @@ description: >
   gaya visual modern-terang-akademik, 5 tema pilihan (Terang, Kertas, Laut,
   Hutan, Gelap; tersimpan di localStorage, shortcut T), layout responsif
   HP/tablet (<=980px, <=640px, <=420px), situs dwibahasa Indonesia/Inggris
-  (/en/... dengan toggle ID|EN), serta aturan sumber untuk artikel
+  (/en/... dengan toggle ID|EN; versi EN wajib menyertai setiap posting
+  baru/berubah, dicek dengan npm run check:i18n, plus fallback badge
+  "English version coming soon" di halaman /en/), serta aturan sumber untuk artikel
   Informatika SMA kelas X-XII dan materi AI (AI SMA + AI Umum, kelas "Umum").
   Menyediakan template kegiatan/artikel dan prompt siap pakai per menu
   (Kelas X, XI, XII, AI SMA, AI Umum, topik lain, kegiatan, EN, revisi).
@@ -68,6 +70,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
    - Hal yang belum pasti ditandai `Perlu verifikasi`.
 6. **Bio & privasi.** Halaman Tentang: profesional utama (Guru Informatika). Personal singkat opsional (suami, ayah 3 anak) boleh ditampilkan sopan, tidak mendominasi. Jangan menampilkan data pribadi sensitif (alamat rumah, NIK, data anak, kontak privat) tanpa instruksi eksplisit.
 7. **Bahasa Indonesia.** Istilah teknis boleh Inggris bila lazim (AI, prompt, dataset, repository, deploy, dll.).
+8. **Bilingual ID/EN wajib.** Setiap posting baru/berubah di `content/artikel/` atau `content/kegiatan/` harus disertai versi Inggris di `content/en/...` dengan **path & slug sama**, `lang: en`, judul/deskripsi/isi/tabel/alt text diterjemahkan, tanpa menambah klaim baru. Jalankan `npm run check:i18n` sebelum commit. Bila terjemahan belum ada, halaman `/en/` menampilkan posting itu dengan badge "English version coming soon" yang menaut ke halaman ID (bukan pengganti terjemahan).
 
 ## Arsitektur terkunci
 
@@ -119,10 +122,11 @@ Ikuti `references/posting-sop.md`. Ringkas:
 2. **Rencanakan**: judul, slug, ringkasan, sumber/gambar. Sampaikan rencana bila diminta mengeksekusi.
 3. **Draft dari template**: buat file Markdown di path yang benar.
 4. **Tulis/rapikan**: isi konten. Untuk materi SMA gunakan `skill-agent-guru-informatika-sma` bila membantu; tetap verifikasi sumber.
-5. **Cek lokal**: frontmatter valid, tanggal/slug benar, gambar+alt, link, `npm run build` lolos.
-6. **Gerbang publish**: tunjukkan ringkasan perubahan; minta persetujuan sebelum `git push`.
-7. **Posting**: commit + push → GitHub Actions deploy.
-8. **Verifikasi live**: buka URL, cek halaman/listing/RSS; perbaiki dengan commit baru (rollback `git revert`).
+5. **Terjemahkan EN**: buat/ubah versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n`.
+6. **Cek lokal**: frontmatter valid, tanggal/slug benar, gambar+alt, link, `npm run build` lolos.
+7. **Gerbang publish**: tunjukkan ringkasan perubahan; minta persetujuan sebelum `git push`.
+8. **Posting**: commit + push → GitHub Actions deploy.
+9. **Verifikasi live**: buka URL, cek halaman/listing/RSS (ID dan EN); perbaiki dengan commit baru (rollback `git revert`).
 
 ## Kapan membaca referensi
 
@@ -137,5 +141,6 @@ Ikuti `references/posting-sop.md`. Ringkas:
 
 - Arsitektur/konten/gaya sesuai skill ini.
 - Draft punya frontmatter lengkap, sumber (untuk artikel), dan lolos cek lokal.
+- Versi EN sudah ada di `content/en/...` (path & slug sama) dan `npm run check:i18n` bersih untuk konten terbit.
 - Tidak ada klaim tak terverifikasi tanpa label.
 - Tidak ada push/deploy tanpa persetujuan eksplisit pengguna.

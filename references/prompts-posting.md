@@ -15,6 +15,9 @@ untuk materi SMA). Salin satu prompt, ganti bagian `[...]`, lalu kirim ke agent.
 - **Jangan push/deploy tanpa persetujuan eksplisit.**
 - Sumber: prioritaskan dokumen resmi Kemendikdasmen/Kemendikbudristek;
   sumber luar harus kredibel dan diberi atribusi + tanggal akses.
+- Bilingual: setiap posting baru/berubah wajib disertai versi EN di
+  `content/en/...` (path & slug sama, `lang: en`), lalu jalankan
+  `npm run check:i18n`.
 
 ## Template dasar yang selalu disisipkan agent
 
@@ -173,16 +176,18 @@ Tampilkan rencana dulu. Setelah disetujui: tulis file, jalankan npm run build.
 Jangan push/deploy.
 ```
 
-## 8. Versi Inggris (opsional, setelah versi ID ada)
+## 8. Versi Inggris (wajib menyertai setiap posting baru/berubah)
 
 ```text
 Gunakan skill skill-website-nate.
 
 Terjemahkan artikel content/artikel/[PATH].md ke Bahasa Inggris.
-Path hasil: content/en/artikel/[PATH SAMA].md
-Frontmatter wajib: lang: en, field lain mengikuti versi ID (title/description diterjemahkan).
-Aturan: pertahankan istilah teknis, kode, dan nama sumber; jangan menambah klaim baru.
-Setelah ditulis, jalankan npm run build. Jangan push/deploy.
+Path hasil: content/en/artikel/[PATH SAMA].md (slug dan struktur folder harus sama).
+Frontmatter wajib: lang: en, field lain mengikuti versi ID (title/description diterjemahkan,
+kelas/topik/tags tetap, sumber dipertahankan dengan catatan akses versi EN bila perlu).
+Aturan: terjemahkan judul, deskripsi, isi, tabel, caption, dan alt text gambar;
+pertahankan istilah teknis, kode, dan nama sumber; jangan menambah klaim/contoh/sumber baru.
+Setelah ditulis, jalankan npm run check:i18n lalu npm run build. Jangan push/deploy.
 ```
 
 ## 9. Revisi / perbaikan artikel yang sudah ada

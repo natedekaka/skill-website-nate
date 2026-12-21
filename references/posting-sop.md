@@ -11,10 +11,11 @@
    - `content/artikel/YYYY/MM/<slug>.md`
 4. **Salin template** dari `templates/`.
 5. **Tulis isi** dengan struktur yang disarankan.
-6. **Verifikasi** (lihat checklist).
-7. **Minta persetujuan** sebelum commit/push/deploy.
-8. **Push** ke branch utama → GitHub Actions deploy.
-9. **Cek live** dan catat perbaikan bila perlu.
+6. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n`.
+7. **Verifikasi** (lihat checklist).
+8. **Minta persetujuan** sebelum commit/push/deploy.
+9. **Push** ke branch utama → GitHub Actions deploy.
+10. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
 
 ## B. Checklist sebelum publish
 
@@ -33,6 +34,13 @@
 - [ ] Sumber resmi Kemendikdasmen diprioritaskan untuk materi kurikulum SMA.
 - [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
 - [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.
+
+### Bilingual ID/EN
+- [ ] Versi EN ada di `content/en/...` dengan path & slug sama dan `lang: en`.
+- [ ] Judul, deskripsi, isi, tabel, caption, dan alt text gambar sudah diterjemahkan; kode/nama sumber tidak diubah.
+- [ ] Tidak ada klaim/contoh/sumber baru yang ditambahkan di versi EN.
+- [ ] `npm run check:i18n` bersih untuk konten terbit (sisa hanya draft, jika ada).
+- [ ] Halaman `/en/` menampilkan badge "English version coming soon" untuk posting yang belum diterjemahkan (jika ada).
 
 ### Teknis
 - [ ] Frontmatter YAML valid.

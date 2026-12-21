@@ -1,5 +1,13 @@
 # Changelog — skill-website-nate
 
+## 0.5.0 — 2026-12-22
+
+- Dokumentasikan alur bilingual ID/EN yang diterapkan di repo website: versi EN **wajib** menyertai setiap posting baru/berubah (path & slug sama, `lang: en`), dicek dengan `npm run check:i18n`, plus fallback badge "English version coming soon" di halaman `/en/` yang menaut ke halaman ID.
+- `SKILL.md`: aturan keras baru (#8 Bilingual), langkah workflow terjemahan EN, dan definisi selesai diperbarui.
+- `references/posting-sop.md`: alur cepat + checklist "Bilingual ID/EN".
+- `references/prompts-posting.md`: prompt versi Inggris berubah dari opsional menjadi wajib; aturan umum menambahkan kewajiban EN.
+
+
 ## 0.4.2 — 2026-12-20
 
 - Tambah `README.md` repo: pemasangan skill, isi repo, cakupan proyek, contoh penggunaan, alur ringkas, batas, dan skill terkait.
