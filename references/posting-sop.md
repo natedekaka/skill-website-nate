@@ -42,6 +42,15 @@
 - [ ] `npm run check:i18n` bersih untuk konten terbit (sisa hanya draft, jika ada).
 - [ ] Halaman `/en/` menampilkan badge "English version coming soon" untuk posting yang belum diterjemahkan (jika ada).
 
+### Gambar & media
+- [ ] Diagram memakai SVG orisinal bila memungkinkan.
+- [ ] Foto/screenshot berasal dari sumber berlisensi atau karya sendiri; disimpan lokal, bukan hotlink.
+- [ ] Alt text bermakna (bukan sekadar "gambar").
+- [ ] Caption non-orisinal memuat sumber, URL, tanggal akses, dan lisensi.
+- [ ] File di `public/images/<koleksi>/<slug>/` dengan nama deskriptif.
+- [ ] Ukuran wajar (WebP/PNG, lebar <= ~1600px) dan tidak overflow.
+- [ ] Tidak ada data pribadi, wajah tanpa izin, atau dokumen rahasia.
+
 ### Teknis
 - [ ] Frontmatter YAML valid.
 - [ ] Gambar ada, path benar, alt text bermakna.
@@ -59,6 +68,7 @@
 - **Pelengkap kredibel**: dokumentasi resmi vendor/standar, jurnal, artikel tepercaya.
 - **AI cepat berubah**: catat "diakses pada" dan versi/fitur yang dicek.
 - **Tidak boleh**: mengarang sumber, mengutip fiktif, menyatakan rumor sebagai fakta.
+- **Gambar**: cantumkan sumber, URL, tanggal akses, dan lisensi di caption; jangan mengandalkan `alt` saja.
 
 Format referensi sederhana:
 ```md

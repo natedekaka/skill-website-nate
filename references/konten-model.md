@@ -16,7 +16,7 @@ date: 2026-12-20
 description: "Ringkasan 1-2 kalimat yang jelas."
 jenis: "kegiatan" # kegiatan | mengajar | refleksi | dokumentasi | personal
 tags: ["kegiatan-guru", "informatika"]
-image: "./cover.webp" # opsional
+image: "/images/<koleksi>/<slug>/cover.svg" # opsional; path dari public/
 draft: false
 ---
 ```
@@ -44,7 +44,7 @@ sumber:
   - nama: "Dokumentasi resmi/primer - ..."
     url: "https://..."
     catatan: "akses 2026-12-20; versi dapat berubah"
-image: "./cover.webp" # opsional
+image: "/images/<koleksi>/<slug>/cover.svg" # opsional; path dari public/
 draft: false
 ---
 ```
@@ -78,6 +78,15 @@ draft: false
 ```
 
 Bagian opsional artikel: Prasyarat, Langkah praktik, Kesalahan umum, Perlu verifikasi.
+
+## 4.1 Gambar & caption
+
+- `image` di frontmatter = gambar cover (opsional), path dari `public/`, mis. `/images/artikel/<slug>/cover.svg`.
+- Gambar di body: `![alt bermakna](/images/artikel/<slug>/<nama>.<ext>)` lalu baris caption miring.
+- Caption wajib untuk gambar non-orisinal: sumber, URL, tanggal akses, lisensi/izin.
+- Simpan gambar di `public/images/<koleksi>/<slug>/`; SVG untuk diagram, WebP/PNG untuk foto/screenshot.
+- Jangan hotlink; jangan simpan gambar yang lisensinya tidak jelas.
+- Detail format dan contoh: `references/gaya-visual.md` bagian 5.
 
 ## 5. Konvensi penamaan
 

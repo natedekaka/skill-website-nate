@@ -13,7 +13,7 @@ sumber:
   - nama: "Sumber pelengkap kredibel/primer"
     url: "https://..."
     catatan: "akses 2026-12-20"
-image: "./cover.webp" # opsional, hapus jika tidak ada
+image: "/images/artikel/<slug>/cover.svg" # opsional, hapus jika tidak ada
 draft: true
 ---
 
@@ -28,6 +28,13 @@ Jelaskan konsep utama dengan bahasa sederhana.
 ## Contoh
 
 Berikan contoh yang relevan dengan konteks siswa.
+
+## Gambar (opsional)
+
+![Alt: deskripsi gambar](/images/artikel/<slug>/<nama>.<ext>)
+*Gambar: [Nama sumber](https://...), diakses YYYY-MM-DD, lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
+Hapus bagian ini jika tidak ada gambar. Untuk gambar orisinal, caption cukup berisi kredit pembuat.
 
 ## Latihan singkat
 

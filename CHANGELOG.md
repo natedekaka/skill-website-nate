@@ -1,5 +1,14 @@
 # Changelog — skill-website-nate
 
+## 0.6.0 — 2026-12-22
+
+- Kebijakan gambar diperluas: selain SVG orisinal, foto/ilustrasi unduhan dan screenshot boleh dipakai dengan syarat sumber, tanggal akses, lisensi, dan caption.
+- `SKILL.md`: aturan keras #9 (gambar & atribusi), catatan gaya visual, cek lokal, dan definisi selesai.
+- `references/gaya-visual.md`: hierarki tiga jenis gambar, format file, ukuran, contoh caption, dan batas penggunaan.
+- `references/konten-model.md`: path `image` dari `public/` + konvensi caption.
+- `templates/artikel-template.md`: contoh gambar + caption.
+- `references/posting-sop.md`: checklist gambar & media.
+
 ## 0.5.0 — 2026-12-22
 
 - Dokumentasikan alur bilingual ID/EN yang diterapkan di repo website: versi EN **wajib** menyertai setiap posting baru/berubah (path & slug sama, `lang: en`), dicek dengan `npm run check:i18n`, plus fallback badge "English version coming soon" di halaman `/en/` yang menaut ke halaman ID.

@@ -53,10 +53,53 @@ Mode gelap opsional (fase lanjut). Default terang.
 
 ## 5. Gambar & media
 
-- Gunakan gambar relevan, ringan (WebP bila cocok).
-- Selalu pakai `alt` bermakna.
-- Beri `width/height` atau aspect-ratio untuk hindari layout shift.
-- Gambar cover opsional; jangan wajib jika tidak menambah nilai.
+### Tiga jenis gambar
+
+| Jenis | Dipakai untuk | Format | Aturan |
+|---|---|---|---|
+| **SVG orisinal** | Diagram konsep, alur, perbandingan | `.svg` | Default untuk materi penjelasan; warna mengikuti palet situs |
+| **Foto/ilustrasi unduhan** | Berita, kegiatan, profil, produk | `.webp` (atau `.png`/`.jpg` bila perlu) | Hanya dari sumber resmi, CC/public domain, atau press kit; simpan lokal |
+| **Screenshot** | Tutorial, UI, dokumentasi alat | `.png`/`.webp` | Dari halaman publik atau karya sendiri; potong relevan; tanpa data pribadi |
+
+- Utamakan **SVG orisinal** untuk diagram. Foto dan screenshot dipakai bila menambah bukti/konteks yang tidak bisa digantikan diagram.
+- Jangan **hotlink** ke situs lain. Unduh, simpan di `public/images/<koleksi>/<slug>/`, catat sumbernya.
+- Nama file deskriptif: `lampu-ai.svg`, bukan `image1.png`.
+
+### Ukuran & performa
+
+- Raster: lebar maksimal ~1600px, WebP kualitas ~80, ukuran file wajar (target < 300 KB per gambar).
+- Sertakan `alt` bermakna dan `width/height` (atau aspect-ratio) untuk menghindari layout shift.
+- Cover opsional; jangan wajib jika tidak menambah nilai.
+
+### Caption & kredit (wajib untuk gambar non-orisinal)
+
+Bedakan:
+
+- **Alt text** = deskripsi untuk aksesibilitas: apa yang terlihat.
+- **Caption** = konteks + asal-usul: dari mana, kapan, lisensi apa.
+
+Contoh:
+
+```md
+![Diagram alur verifikasi empat langkah](/images/artikel/slug/alur-verifikasi.svg)
+*Gambar: [Nama sumber](https://contoh.com/halaman) · diakses 2026-12-22 · lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+```
+
+```md
+*Tangkapan layar: [Halaman dokumentasi](https://contoh.com) pada 2026-12-22. Tampilan dapat berubah.*
+```
+
+```md
+*Foto: Daniarsyah, 2026-12-22.*
+```
+
+### Batas penggunaan
+
+- Hanya gambar milik sendiri, berlisensi jelas, press kit resmi, atau kutipan screenshot pendek untuk ulasan edukatif.
+- Lisensi tidak jelas → **tautkan saja**, jangan disimpan di repo.
+- Jangan memakai foto orang sebagai "bukti" peristiwa yang berbeda.
+- Blur data pribadi (nama siswa, NIK, nilai, wajah anak) sebelum menyimpan screenshot.
+- Jangan mengubah logo atau mengklaim karya orang lain sebagai milik sendiri.
 
 ## 6. Aksesibilitas & perilaku
 

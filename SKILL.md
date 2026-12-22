@@ -71,6 +71,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 6. **Bio & privasi.** Halaman Tentang: profesional utama (Guru Informatika). Personal singkat opsional (suami, ayah 3 anak) boleh ditampilkan sopan, tidak mendominasi. Jangan menampilkan data pribadi sensitif (alamat rumah, NIK, data anak, kontak privat) tanpa instruksi eksplisit.
 7. **Bahasa Indonesia.** Istilah teknis boleh Inggris bila lazim (AI, prompt, dataset, repository, deploy, dll.).
 8. **Bilingual ID/EN wajib.** Setiap posting baru/berubah di `content/artikel/` atau `content/kegiatan/` harus disertai versi Inggris di `content/en/...` dengan **path & slug sama**, `lang: en`, judul/deskripsi/isi/tabel/alt text diterjemahkan, tanpa menambah klaim baru. Jalankan `npm run check:i18n` sebelum commit. Bila terjemahan belum ada, halaman `/en/` menampilkan posting itu dengan badge "English version coming soon" yang menaut ke halaman ID (bukan pengganti terjemahan).
+9. **Gambar & atribusi.** Utamakan SVG orisinal untuk diagram. Foto/ilustrasi unduhan dan screenshot hanya dari sumber berlisensi, press kit resmi, atau karya sendiri; simpan lokal (jangan hotlink) dan sertakan caption berisi sumber, URL, tanggal akses, serta lisensi/izin. Blur data pribadi. Lisensi tidak jelas → tautkan saja, jangan disimpan.
 
 ## Arsitektur terkunci
 
@@ -114,6 +115,7 @@ Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visu
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
 - **Tema**: sediakan pemilih tema berbasis token CSS (minimal terang + gelap; standar proyek Nate: Terang, Kertas, Laut, Hutan, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`.
 - **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav bisa digeser horizontal; gambar/tabel/kode tidak overflow.
+- **Gambar**: SVG orisinal untuk diagram; foto/screenshot dari sumber berlisensi dengan caption kredit (detail: `references/gaya-visual.md`).
 
 ## Workflow desain → posting
 
@@ -123,7 +125,7 @@ Ikuti `references/posting-sop.md`. Ringkas:
 3. **Draft dari template**: buat file Markdown di path yang benar.
 4. **Tulis/rapikan**: isi konten. Untuk materi SMA gunakan `skill-agent-guru-informatika-sma` bila membantu; tetap verifikasi sumber.
 5. **Terjemahkan EN**: buat/ubah versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n`.
-6. **Cek lokal**: frontmatter valid, tanggal/slug benar, gambar+alt, link, `npm run build` lolos.
+6. **Cek lokal**: frontmatter valid, tanggal/slug benar, gambar+alt+caption, link, `npm run build` lolos.
 7. **Gerbang publish**: tunjukkan ringkasan perubahan; minta persetujuan sebelum `git push`.
 8. **Posting**: commit + push → GitHub Actions deploy.
 9. **Verifikasi live**: buka URL, cek halaman/listing/RSS (ID dan EN); perbaiki dengan commit baru (rollback `git revert`).
@@ -142,5 +144,6 @@ Ikuti `references/posting-sop.md`. Ringkas:
 - Arsitektur/konten/gaya sesuai skill ini.
 - Draft punya frontmatter lengkap, sumber (untuk artikel), dan lolos cek lokal.
 - Versi EN sudah ada di `content/en/...` (path & slug sama) dan `npm run check:i18n` bersih untuk konten terbit.
+- Gambar punya alt text; gambar non-orisinal punya caption sumber, tanggal akses, dan lisensi.
 - Tidak ada klaim tak terverifikasi tanpa label.
 - Tidak ada push/deploy tanpa persetujuan eksplisit pengguna.
