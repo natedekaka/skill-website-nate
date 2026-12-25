@@ -19,6 +19,8 @@
 10. **Push** ke branch utama → GitHub Actions deploy.
 11. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
 
+Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari content collection saat build — **tidak perlu edit manual** saat ada posting baru.
+
 ## B. Checklist sebelum publish
 
 ### Konten

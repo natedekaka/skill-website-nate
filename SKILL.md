@@ -6,8 +6,8 @@ description: >
   di repo natedekaka.github.io (live: https://natedekaka.github.io/).
   Mengunci arsitektur (Astro 7 + Tailwind CSS v4 SSG, Markdown di Git, GitHub Actions
   → GitHub Pages), struktur halaman (beranda, tentang, artikel, kegiatan,
-  arsip Kelas X/XI/XII, topik termasuk AI, pencarian /cari/, RSS, sitemap,
-  404; semua halaman punya versi /en/...), model konten dua koleksi ID/EN
+  daftar isi /daftar-isi/ otomatis, arsip Kelas X/XI/XII, topik termasuk AI,
+  pencarian /cari/, RSS, sitemap, 404; semua halaman punya versi /en/...), model konten dua koleksi ID/EN
   (kegiatan & artikel) dengan skema frontmatter terverifikasi (termasuk
   publishedAt & urutan check:order; referensi dirender otomatis dari sumber),
   gaya visual modern-terang-akademik, 8 tema pilihan (Terang, Kertas, Laut,
@@ -93,10 +93,12 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 - `/` Beranda: hero singkat, pintasan Kelas X/XI/XII & topik AI, posting terbaru (kegiatan + artikel).
 - `/tentang/` Profil Daniarsyah (Nate), fokus profesional; personal singkat opsional.
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
-- `/artikel/` daftar artikel; detail `/artikel/YYYY/MM/<slug>/`.
+- `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.); detail `/artikel/YYYY/MM/<slug>/`.
+- `/daftar-isi/` daftar isi artikel kompak, dikelompokkan per Kelas → Elemen; **dibangkitkan otomatis dari content collection** (setiap posting baru ikut muncul saat build, tanpa edit manual).
 - `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/` arsip per kelas.
 - `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
 - `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags); `/en/cari/` versi Inggris.
+- Navigasi header: menu `Kelas` memakai submenu (X/XI/XII) agar header tetap lega.
 - Semua halaman di atas tersedia dalam versi Inggris di `/en/...`.
 - `/rss.xml`, sitemap, 404.
 
