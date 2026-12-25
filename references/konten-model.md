@@ -64,6 +64,7 @@ draft: false
 - `publishedAt` opsional; wajib diisi dan unik (ISO UTC, mis. `"2026-12-24T12:00:00Z"`) bila beberapa posting berbagi `date` yang sama — dicek `npm run check:order` (bagian dari `npm run build`).
 - Posting ID tidak perlu menulis `lang` (default `id`); versi EN wajib `lang: en`.
 - Untuk materi kurikulum SMA: prioritaskan sumber resmi Kemendikdasmen.
+- Jika situs resmi tidak dapat diakses saat penyusunan, tetap boleh dicantumkan dengan catatan jujur (`situs tidak dapat diakses saat penyusunan (YYYY-MM-DD), verifikasi ke dokumen resmi`) — jangan mengarang isi dokumen.
 - Untuk materi AI/teknologi cepat berubah: cantumkan tanggal akses/versi.
 - Jangan mengisi `sumber` palsu. Jika belum ada sumber, tandai draft dan `Perlu verifikasi`.
 
@@ -82,6 +83,7 @@ draft: false
 ## Tujuan belajar
 ## Konsep inti
 ## Contoh
+## Video pembelajaran
 ## Latihan singkat
 ## Ringkasan
 ```
@@ -97,6 +99,16 @@ Referensi **tidak ditulis di body** — dirender otomatis dari frontmatter `sumb
 - Simpan gambar di `public/images/<koleksi>/<slug>/`; SVG untuk diagram, WebP/PNG untuk foto/screenshot.
 - Jangan hotlink; jangan simpan gambar yang lisensinya tidak jelas.
 - Detail format dan contoh: `references/gaya-visual.md` bagian 5.
+
+## 4.2 Video YouTube (artikel)
+
+- **Wajib dicari untuk setiap artikel:** minimal 1 video YouTube yang relevan dan kredibel sebagai pelengkap (bukan pengganti isi).
+- Pakai **link YouTube biasa** pada baris sendiri (Markdown link), bukan iframe manual. Plugin `src/plugins/youtube-embed.mjs` akan merender menjadi player `youtube-nocookie`.
+- Tambahkan catatan akses: tanggal diperiksa + domain privasi `youtube-nocookie` + keterangan bisa berubah.
+- Pilih video yang sesuai topik/kelas; prioritaskan Bahasa Indonesia/kanal edukasi-resmi; cek judul, kanal, ketersediaan.
+- Jika tidak ada video yang persis sesuai jenjang/kelas, boleh pakai video yang **konsepnya cocok** dengan catatan transparan (contoh: label kelas berbeda, konsep relevan sebagai pengantar).
+- Jangan tambah klaim baru dari video. Jika tidak ada video layak, beri `Perlu verifikasi: video belum ditambahkan` dan minta keputusan pengguna sebelum publish.
+- Kegiatan: video opsional.
 
 ## 5. Konvensi penamaan
 

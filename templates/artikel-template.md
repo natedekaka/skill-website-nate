@@ -37,6 +37,12 @@ Berikan contoh yang relevan dengan konteks siswa.
 
 Hapus bagian ini jika tidak ada gambar. Untuk gambar orisinal, caption cukup berisi kredit pembuat.
 
+## Video pembelajaran
+
+[Judul video - Nama kanal](https://www.youtube.com/watch?v=XXXXXXXXXXX)
+
+> Catatan akses: video disematkan dari YouTube (domain privasi `youtube-nocookie`), diperiksa YYYY-MM-DD. Judul/penyedia/ketersediaan dapat berubah. Video dipilih karena relevan dengan materi; bukan pengganti penjelasan artikel.
+
 ## Latihan singkat
 
 1. Pertanyaan/aktivitas 1

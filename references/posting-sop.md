@@ -12,11 +12,12 @@
    - `content/artikel/YYYY/MM/<slug>.md`
 4. **Salin template** dari `templates/`.
 5. **Tulis isi** dengan struktur yang disarankan (referensi artikel cukup di frontmatter `sumber`, jangan tulis `## Referensi` di body).
-6. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
-7. **Verifikasi** (lihat checklist).
-8. **Minta persetujuan** sebelum commit/push/deploy.
-9. **Push** ke branch utama → GitHub Actions deploy.
-10. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
+6. **Pilih video (artikel)**: sematkan minimal 1 video YouTube yang relevan/kredibel (link biasa baris sendiri, embed otomatis `youtube-nocookie`) + catatan akses; jika tidak ada yang layak, beri `Perlu verifikasi: video belum ditambahkan` dan minta keputusan pengguna.
+7. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
+8. **Verifikasi** (lihat checklist).
+9. **Minta persetujuan** sebelum commit/push/deploy.
+10. **Push** ke branch utama → GitHub Actions deploy.
+11. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
 
 ## B. Checklist sebelum publish
 
@@ -56,6 +57,13 @@
 - [ ] Ukuran wajar (WebP/PNG, lebar <= ~1600px) dan tidak overflow.
 - [ ] Tidak ada data pribadi, wajah tanpa izin, atau dokumen rahasia.
 
+### Video (artikel, wajib dicari)
+- [ ] Minimal 1 video YouTube relevan/kredibel tersemat (link YouTube baris sendiri; bukan iframe manual).
+- [ ] Video benar-benar mendukung pemahaman materi (bukan sekadar pengisi).
+- [ ] Judul/kanal/ketersediaan dicek; catatan akses dicantumkan (`diperiksa YYYY-MM-DD`, `youtube-nocookie`, bisa berubah).
+- [ ] Video tidak menambah klaim baru.
+- [ ] Jika tidak ada yang layak: ada label `Perlu verifikasi: video belum ditambahkan` dan sudah dikonfirmasi ke pengguna sebelum publish.
+
 ### Teknis
 - [ ] Frontmatter YAML valid (termasuk `sumber[].url` valid dan `publishedAt` unik bila perlu).
 - [ ] Gambar ada, path benar (`/images/<koleksi>/<slug>/...`), alt text bermakna.
@@ -74,6 +82,7 @@
 ## C. Aturan sumber
 
 - **Resmi dulu**: Kemendikdasmen/Kemendikbudristek untuk CP/buku/modul kurikulum.
+- **Situs resmi tidak dapat diakses**: tetap boleh dicantumkan dengan catatan jujur (`situs tidak dapat diakses saat penyusunan (YYYY-MM-DD), verifikasi ke dokumen resmi`) — jangan mengarang isi dokumen.
 - **Pelengkap kredibel**: dokumentasi resmi vendor/standar, jurnal, artikel tepercaya.
 - **AI cepat berubah**: catat "diakses pada" dan versi/fitur yang dicek.
 - **Tidak boleh**: mengarang sumber, mengutip fiktif, menyatakan rumor sebagai fakta.

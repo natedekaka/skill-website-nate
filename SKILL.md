@@ -67,6 +67,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 4. **Verifikasi sebelum publish.** Build lokal lolos (`npm run build`, yang juga menjalankan `npm run check:order`), frontmatter valid, link/gambar dicek, sumber artikel dicantumkan. Bila beberapa posting berbagi `date` yang sama, setiap posting wajib punya `publishedAt` unik (ISO UTC). Situs yang belum lolos cek lokal tidak dipush untuk publish.
 5. **Akurasi & sumber.** Jangan mengarang fakta, kutipan, atau kebijakan kurikulum.
    - Prioritas sumber materi SMA: **resmi Kemendikdasmen/Kemendikbudristek** (CP, buku teks, dokumen kurikulum/modul resmi). Cantumkan nama dokumen, versi/tahun, URL.
+   - Jika situs resmi (kemdikdasmen/kemdikbud/buku.kemdikbud, dll.) tidak dapat diakses saat penyusunan, tetap boleh dicantumkan sebagai sumber resmi **dengan catatan jujur** (`situs tidak dapat diakses saat penyusunan (YYYY-MM-DD), verifikasi ke dokumen resmi`) — jangan mengarang isi dokumen.
    - Sumber pelengkap: sumber luar yang kompatibel dan kekinian (dokumentasi resmi teknologi, rilis primer, jurnal/artikel kredibel) dengan atribusi.
    - Untuk topik AI/teknologi cepat berubah: tulis **tanggal akses**, versi alat/model, dan batasi klaim pada yang bisa diverifikasi.
    - Hal yang belum pasti ditandai `Perlu verifikasi`.
@@ -74,6 +75,7 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 7. **Bahasa Indonesia.** Istilah teknis boleh Inggris bila lazim (AI, prompt, dataset, repository, deploy, dll.).
 8. **Bilingual ID/EN wajib.** Setiap posting baru/berubah di `content/artikel/` atau `content/kegiatan/` harus disertai versi Inggris di `content/en/...` dengan **path & slug sama**, `lang: en`, judul/deskripsi/isi/tabel/alt text diterjemahkan, tanpa menambah klaim baru. Posting ID tidak perlu menulis `lang` (default `id` di schema). Jalankan `npm run check:i18n` sebelum commit (default warning-only; `npm run check:i18n -- --strict` gagal bila ada posting ID yang belum diterjemahkan). Bila terjemahan belum ada, halaman `/en/` menampilkan posting itu dengan badge "English version coming soon" yang menaut ke halaman ID (bukan pengganti terjemahan).
 9. **Gambar & atribusi.** Utamakan SVG orisinal untuk diagram. Foto/ilustrasi unduhan dan screenshot hanya dari sumber berlisensi, press kit resmi, atau karya sendiri; simpan lokal (jangan hotlink) dan sertakan caption berisi sumber, URL, tanggal akses, serta lisensi/izin. Blur data pribadi. Lisensi tidak jelas → tautkan saja, jangan disimpan.
+10. **Video YouTube (wajib dicari untuk artikel).** Setiap artikel baru/berubah wajib menyertakan **minimal 1 video YouTube yang relevan dan kredibel** sebagai pelengkap pemahaman (bukan pengganti isi artikel). Gunakan link YouTube biasa pada baris sendiri (Markdown link), **bukan iframe manual** — plugin `src/plugins/youtube-embed.mjs` akan merender menjadi player `youtube-nocookie`. Prioritaskan video Bahasa Indonesia/kanal edukasi-resmi; cek judul, kanal, dan ketersediaan sebelum publish; tambahkan catatan akses singkat (`diperiksa YYYY-MM-DD`, domain privasi `youtube-nocookie`, bisa berubah). Video tidak boleh menambah klaim baru. Jika tidak ada video yang persis sesuai jenjang/kelas, boleh pakai video yang **konsepnya cocok** asalkan dicatat transparan di catatan akses (contoh: “label kelas di video berbeda, konsep relevan sebagai pengantar”). Jika benar-benar tidak ada video yang relevan/layak, tulis `Perlu verifikasi: video belum ditambahkan` di catatan penulis/ringkasan perubahan dan **minta keputusan pengguna sebelum publish** (jangan asal tempel video tidak relevan). Untuk kegiatan, video opsional.
 
 ## Arsitektur terkunci
 
@@ -129,9 +131,9 @@ Ikuti `references/posting-sop.md`. Ringkas:
 1. **Tentukan niat**: kegiatan atau artikel? (artikel wajib: kelas/topik/sumber).
 2. **Rencanakan**: judul, slug, ringkasan, sumber/gambar. Sampaikan rencana bila diminta mengeksekusi.
 3. **Draft dari template**: buat file Markdown di path yang benar.
-4. **Tulis/rapikan**: isi konten. Untuk materi SMA gunakan `skill-agent-guru-informatika-sma` bila membantu; tetap verifikasi sumber.
+4. **Tulis/rapikan**: isi konten. Untuk materi SMA gunakan `skill-agent-guru-informatika-sma` bila membantu; tetap verifikasi sumber. Untuk artikel, pilih minimal 1 video YouTube relevan/kredibel (lihat aturan video).
 5. **Terjemahkan EN**: buat/ubah versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
-6. **Cek lokal**: frontmatter valid (termasuk `publishedAt` unik bila tanggal sama), tanggal/slug benar, gambar+alt+caption, link, `npm run build` lolos (termasuk `check:order`).
+6. **Cek lokal**: frontmatter valid (termasuk `publishedAt` unik bila tanggal sama), tanggal/slug benar, gambar+alt+caption, video embed (minimal 1 untuk artikel, relevan, bisa diputar), link, `npm run build` lolos (termasuk `check:order`).
 7. **Gerbang publish**: tunjukkan ringkasan perubahan; minta persetujuan sebelum `git push`.
 8. **Posting**: commit + push → GitHub Actions deploy.
 9. **Verifikasi live**: buka URL, cek halaman/listing/RSS (ID dan EN); perbaiki dengan commit baru (rollback `git revert`).
@@ -151,5 +153,6 @@ Ikuti `references/posting-sop.md`. Ringkas:
 - Draft punya frontmatter lengkap, sumber (untuk artikel) di frontmatter `sumber` (bukan `## Referensi` di body), `publishedAt` unik bila perlu, dan lolos cek lokal (`npm run build` termasuk `check:order`).
 - Versi EN sudah ada di `content/en/...` (path & slug sama, `lang: en`) dan `npm run check:i18n -- --strict` bersih untuk konten terbit.
 - Gambar punya alt text; gambar non-orisinal punya caption sumber, tanggal akses, dan lisensi.
+- Artikel punya minimal 1 video YouTube yang relevan/kredibel (link biasa, ter-embed `youtube-nocookie`) + catatan akses; jika tidak ada yang layak, ada label `Perlu verifikasi: video belum ditambahkan` dan sudah dikonfirmasi ke pengguna.
 - Tidak ada klaim tak terverifikasi tanpa label.
 - Tidak ada push/deploy tanpa persetujuan eksplisit pengguna.
