@@ -1,9 +1,10 @@
 ---
 title: "Judul materi"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z" # opsional; wajib unik bila beberapa posting berbagi date sama
 description: "Ringkasan singkat materi (1-2 kalimat)."
 kelas: "X" # X | XI | XII | Umum
-elemen: "BK" # BK | TIK | SK | JKI | AD | AP | DSI | PLB | AI-Umum | Lainnya
+elemen: "BK" # BK | TIK | SK | JKI | AD | AP | DSI | PLB | AI-Umum | Lainnya (AI SMA: pilih elemen mapel relevan; AI Umum: AI-Umum)
 topik: ["ai"]
 tags: ["informatika-sma", "ai"]
 sumber:
@@ -46,6 +47,5 @@ Hapus bagian ini jika tidak ada gambar. Untuk gambar orisinal, caption cukup ber
 - Poin penting 1
 - Poin penting 2
 
-## Referensi
-
-- Nama sumber. URL. (catatan: resmi/akses YYYY-MM-DD/versi)
+<!-- Referensi dirender otomatis dari frontmatter sumber (heading Referensi/References).
+     Jangan menulis ## Referensi atau daftar referensi manual di body. -->

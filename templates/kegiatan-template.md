@@ -1,10 +1,11 @@
 ---
 title: "Judul kegiatan"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z" # opsional; wajib unik bila beberapa posting berbagi date sama
 description: "Ringkasan singkat kegiatan (1-2 kalimat)."
 jenis: "kegiatan" # kegiatan | mengajar | refleksi | dokumentasi | personal
 tags: ["kegiatan-guru"]
-image: "./cover.webp" # opsional, hapus jika tidak ada
+image: "/images/kegiatan/<slug>/cover.webp" # opsional, path dari public/; hapus jika tidak ada
 draft: true
 ---
 

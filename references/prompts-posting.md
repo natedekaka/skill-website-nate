@@ -11,13 +11,19 @@ untuk materi SMA). Salin satu prompt, ganti bagian `[...]`, lalu kirim ke agent.
   lalu menulis setelah disetujui.
 - Default draft: `draft: true` untuk naskah mentah yang mau ditinjau;
   ubah ke `draft: false` hanya setelah pemilik menyetujui.
+- Urutan terbaru: bila beberapa posting berbagi `date` yang sama, isi
+  `publishedAt` unik (ISO UTC, mis. `"2026-12-24T12:00:00Z"`); `npm run build`
+  menjalankan `npm run check:order` dan gagal bila ada tie.
 - Wajib jalankan `npm run build` setelah menulis file.
+- Referensi artikel cukup ditulis di frontmatter `sumber` (dirender otomatis
+  sebagai heading Referensi/References); **jangan** menulis `## Referensi`
+  atau daftar referensi manual di body Markdown.
 - **Jangan push/deploy tanpa persetujuan eksplisit.**
 - Sumber: prioritaskan dokumen resmi Kemendikdasmen/Kemendikbudristek;
   sumber luar harus kredibel dan diberi atribusi + tanggal akses.
 - Bilingual: setiap posting baru/berubah wajib disertai versi EN di
-  `content/en/...` (path & slug sama, `lang: en`), lalu jalankan
-  `npm run check:i18n`.
+  `content/en/...` (path & slug sama, `lang: en`; posting ID tidak perlu
+  `lang`), lalu jalankan `npm run check:i18n -- --strict`.
 
 ## Template dasar yang selalu disisipkan agent
 
@@ -26,9 +32,10 @@ Gunakan skill skill-website-nate (+ skill-agent-guru-informatika-sma untuk mater
 Buat satu artikel pembelajaran Informatika SMA untuk menu [MENU].
 Topik: [TOPIK]
 Path: content/artikel/YYYY/MM/<slug>.md
-Frontmatter: title, date (YYYY-MM-DD), description, kelas: "[X|XI|XII|Umum]",
+Frontmatter: title, date (YYYY-MM-DD), publishedAt (opsional; wajib unik bila date sama), description, kelas: "[X|XI|XII|Umum]",
   elemen: "[kode]", topik: [...], tags: [...], sumber: [...], draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Bahasa Indonesia; istilah teknis tetap Inggris bila lazim.
 Jangan mengarang sumber/fakta; tandai "Perlu verifikasi" bila belum pasti.
 Tampilkan rencana dulu (judul, slug, kelas, topik, sumber) sebelum menulis file.
@@ -49,8 +56,10 @@ Frontmatter wajib:
 - topik: ["[topik]"]
 - tags: ["informatika-sma", "kelas-x", "[topik]"]
 - sumber: minimal 1 (prioritas dokumen resmi Kemendikdasmen; sumber luar kredibel + catatan akses)
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Gaya: bahasa sederhana untuk siswa kelas X, contoh dekat dengan kehidupan sehari-hari.
 Sebelum menulis, tampilkan rencana (judul, slug, elemen, topik, sumber).
 Setelah disetujui: tulis file, jalankan npm run build. Jangan push/deploy.
@@ -70,8 +79,10 @@ Frontmatter wajib:
 - topik: ["[topik]"]
 - tags: ["informatika-sma", "kelas-xi", "[topik]"]
 - sumber: minimal 1 (prioritas dokumen resmi Kemendikdasmen; sumber luar kredibel + catatan akses)
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Gaya: kelas XI, boleh sedikit lebih teknis dari kelas X; sertakan contoh kode/tabel bila relevan.
 Sebelum menulis, tampilkan rencana (judul, slug, elemen, topik, sumber).
 Setelah disetujui: tulis file, jalankan npm run build. Jangan push/deploy.
@@ -91,8 +102,10 @@ Frontmatter wajib:
 - topik: ["[topik]"]
 - tags: ["informatika-sma", "kelas-xii", "[topik]"]
 - sumber: minimal 1 (prioritas dokumen resmi Kemendikdasmen; sumber luar kredibel + catatan akses)
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Gaya: kelas XII, siap untuk persiapan ujian/proyek akhir; tambahkan studi kasus.
 Sebelum menulis, tampilkan rencana (judul, slug, elemen, topik, sumber).
 Setelah disetujui: tulis file, jalankan npm run build. Jangan push/deploy.
@@ -108,12 +121,14 @@ Topik: [mis. cara kerja AI generatif / literasi AI / etika AI / prompt dasar]
 Path: content/artikel/YYYY/MM/<slug>.md
 Frontmatter wajib:
 - kelas: "[X|XI|XII]"
-- elemen: "AI" (atau elemen yang paling relevan)
+- elemen: pilih elemen mapel paling relevan (BK|TIK|SK|JKI|AD|AP|DSI|PLB) atau "Lainnya" (jangan pakai "AI"; "AI-Umum" khusus artikel AI Umum kelas "Umum")
 - topik: ["ai", "[subtopik]"]
 - tags: ["informatika-sma", "ai", "kelas-[x|xi|xii]"]
 - sumber: minimal 1 dokumen resmi Kemendikdasmen bila ada; untuk klaim teknis tambahkan sumber primer/kredibel + tanggal akses/versi
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Aturan AI: bedakan fakta vs kemungkinan; sebutkan keterbatasan AI (bisa salah/halusinasi);
 jangan menyajikan spekulasi sebagai fakta; cantumkan "diakses pada YYYY-MM-DD" untuk sumber cepat berubah.
 Sebelum menulis, tampilkan rencana (judul, slug, kelas, topik, sumber).
@@ -134,8 +149,10 @@ Frontmatter wajib:
 - topik: ["ai", "literasi-ai"]
 - tags: ["ai", "literasi-digital"]
 - sumber: minimal 1 sumber primer/kredibel + catatan "akses YYYY-MM-DD" atau versi
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Glosarium kecil (opsional), Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Glosarium kecil (opsional).
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Aturan: hindari klaim angka/statistik yang tidak bersumber; bedakan fakta dan opini.
 Sebelum menulis, tampilkan rencana. Setelah disetujui: tulis file, jalankan npm run build.
 Jangan push/deploy.
@@ -154,8 +171,10 @@ Frontmatter wajib:
 - topik: ["[topik]"]
 - tags: ["informatika-sma", "[topik]"]
 - sumber: minimal 1, dengan atribusi + catatan akses
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila beberapa posting berbagi date sama)
 - draft: true
-Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan, Referensi.
+Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
+Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
 Sebelum menulis, tampilkan rencana. Setelah disetujui: tulis file, jalankan npm run build.
 Jangan push/deploy.
 ```
@@ -169,7 +188,7 @@ Buat satu posting kegiatan untuk situs Catatan AI dan Informatika Nate.
 Jenis: [kegiatan|mengajar|refleksi|dokumentasi|personal]
 Judul: [judul]
 Path: content/kegiatan/YYYY/MM/<slug>.md
-Frontmatter: title, date, description, jenis, tags: ["kegiatan-guru", ...], draft: true
+Frontmatter: title, date, publishedAt (opsional; wajib unik bila date sama), description, jenis, tags: ["kegiatan-guru", ...], draft: true
 Struktur isi: Konteks, Apa yang dilakukan, Hasil/dokumentasi, Refleksi.
 Aturan: tanpa data pribadi sensitif; foto opsional dengan alt text.
 Tampilkan rencana dulu. Setelah disetujui: tulis file, jalankan npm run build.
@@ -183,11 +202,12 @@ Gunakan skill skill-website-nate.
 
 Terjemahkan artikel content/artikel/[PATH].md ke Bahasa Inggris.
 Path hasil: content/en/artikel/[PATH SAMA].md (slug dan struktur folder harus sama).
-Frontmatter wajib: lang: en, field lain mengikuti versi ID (title/description diterjemahkan,
+Frontmatter wajib: lang: en, publishedAt sama dengan versi ID, field lain mengikuti versi ID (title/description diterjemahkan,
 kelas/topik/tags tetap, sumber dipertahankan dengan catatan akses versi EN bila perlu).
 Aturan: terjemahkan judul, deskripsi, isi, tabel, caption, dan alt text gambar;
-pertahankan istilah teknis, kode, dan nama sumber; jangan menambah klaim/contoh/sumber baru.
-Setelah ditulis, jalankan npm run check:i18n lalu npm run build. Jangan push/deploy.
+pertahankan istilah teknis, kode, dan nama sumber; jangan menambah klaim/contoh/sumber baru;
+jangan menulis ## References manual di body (referensi dirender otomatis dari sumber).
+Setelah ditulis, jalankan npm run check:i18n -- --strict lalu npm run build. Jangan push/deploy.
 ```
 
 ## 9. Revisi / perbaikan artikel yang sudah ada
@@ -199,7 +219,8 @@ Revisi artikel content/artikel/[PATH].md:
 - Perbaiki: [typo / struktur / sumber / judul / contoh]
 - Jangan ubah slug dan frontmatter kelas/topik kecuali diminta.
 - Tambahkan sumber bila ada klaim baru; tandai "Perlu verifikasi" bila belum pasti.
-Setelah selesai, jalankan npm run build dan tunjukkan ringkasan diff. Jangan push/deploy.
+- Jangan menulis ## Referensi/## References manual di body; referensi dari frontmatter sumber.
+Setelah selesai, jalankan npm run check:i18n -- --strict dan npm run build, lalu tunjukkan ringkasan diff. Jangan push/deploy.
 ```
 
 ## Variasi cepat (one-liner)

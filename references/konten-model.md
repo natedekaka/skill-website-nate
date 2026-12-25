@@ -6,6 +6,8 @@
 |---|---|---|---|
 | Kegiatan | `kegiatan` | `content/kegiatan/YYYY/MM/<slug>.md` | Dokumentasi kegiatan mengajar/sekolah atau catatan personal |
 | Artikel | `artikel` | `content/artikel/YYYY/MM/<slug>.md` | Materi Informatika SMA (X/XI/XII) dan materi AI (SMA + Umum) |
+| Kegiatan (EN) | `kegiatanEn` | `content/en/kegiatan/YYYY/MM/<slug>.md` | Terjemahan Inggris, path & slug sama, `lang: en` |
+| Artikel (EN) | `artikelEn` | `content/en/artikel/YYYY/MM/<slug>.md` | Terjemahan Inggris, path & slug sama, `lang: en` |
 
 ## 2. Frontmatter Kegiatan
 
@@ -13,10 +15,11 @@
 ---
 title: "Judul kegiatan"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z" # opsional; wajib unik bila beberapa posting berbagi date sama
 description: "Ringkasan 1-2 kalimat yang jelas."
 jenis: "kegiatan" # kegiatan | mengajar | refleksi | dokumentasi | personal
 tags: ["kegiatan-guru", "informatika"]
-image: "/images/<koleksi>/<slug>/cover.svg" # opsional; path dari public/
+image: "/images/kegiatan/<slug>/cover.webp" # opsional; path dari public/
 draft: false
 ---
 ```
@@ -24,7 +27,9 @@ draft: false
 ### Aturan
 - `jenis` wajib salah satu dari nilai yang disepakati.
 - `description` wajib (untuk SEO dan kartu listing).
-- `image` opsional; jika ada, sertakan alt text saat dipakai di konten.
+- `image` opsional; path dari `public/` (mis. `/images/kegiatan/<slug>/cover.webp`); jika ada, sertakan alt text saat dipakai di konten.
+- `publishedAt` opsional; wajib diisi dan unik (ISO UTC) bila beberapa posting berbagi `date` yang sama — dicek `npm run check:order` (bagian dari `npm run build`).
+- Posting ID tidak perlu menulis `lang` (default `id`); versi EN wajib `lang: en`.
 
 ## 3. Frontmatter Artikel
 
@@ -32,6 +37,7 @@ draft: false
 ---
 title: "Judul materi"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z" # opsional; wajib unik bila beberapa posting berbagi date sama
 description: "Ringkasan 1-2 kalimat yang jelas."
 kelas: "X" # X | XI | XII | Umum
 elemen: "BK" # BK | TIK | SK | JKI | AD | AP | DSI | PLB | AI-Umum | Lainnya
@@ -44,15 +50,19 @@ sumber:
   - nama: "Dokumentasi resmi/primer - ..."
     url: "https://..."
     catatan: "akses 2026-12-20; versi dapat berubah"
-image: "/images/<koleksi>/<slug>/cover.svg" # opsional; path dari public/
+image: "/images/artikel/<slug>/cover.svg" # opsional; path dari public/
 draft: false
 ---
 ```
 
 ### Aturan artikel
 - `kelas` wajib: `X`, `XI`, `XII`, atau `Umum`.
+- `elemen`: pilih kode mapel yang relevan (`BK | TIK | SK | JKI | AD | AP | DSI | PLB`) atau `Lainnya`; khusus artikel AI Umum (`kelas: "Umum"`) gunakan `AI-Umum`. Jangan memakai kode `"AI"` (tidak ada di daftar elemen).
 - `topik` minimal 1 item; artikel AI wajib menyertakan `ai`.
-- `sumber` wajib minimal 1 untuk artikel (kecuali catatan refleksi yang tidak mengklaim fakta kurikulum — tetap disarankan).
+- `sumber` wajib minimal 1 untuk artikel (kecuali catatan refleksi yang tidak mengklaim fakta kurikulum — tetap disarankan). Setiap item wajib punya `nama` dan `url` valid.
+- **Referensi dirender otomatis** oleh halaman detail dari frontmatter `sumber` (heading `Referensi`/`References`). Jangan menulis `## Referensi`/`## References` atau daftar referensi manual di body Markdown — akan menghasilkan heading ganda.
+- `publishedAt` opsional; wajib diisi dan unik (ISO UTC, mis. `"2026-12-24T12:00:00Z"`) bila beberapa posting berbagi `date` yang sama — dicek `npm run check:order` (bagian dari `npm run build`).
+- Posting ID tidak perlu menulis `lang` (default `id`); versi EN wajib `lang: en`.
 - Untuk materi kurikulum SMA: prioritaskan sumber resmi Kemendikdasmen.
 - Untuk materi AI/teknologi cepat berubah: cantumkan tanggal akses/versi.
 - Jangan mengisi `sumber` palsu. Jika belum ada sumber, tandai draft dan `Perlu verifikasi`.
@@ -74,10 +84,10 @@ draft: false
 ## Contoh
 ## Latihan singkat
 ## Ringkasan
-## Referensi
 ```
 
 Bagian opsional artikel: Prasyarat, Langkah praktik, Kesalahan umum, Perlu verifikasi.
+Referensi **tidak ditulis di body** — dirender otomatis dari frontmatter `sumber` setelah isi artikel (heading `Referensi` untuk ID, `References` untuk EN).
 
 ## 4.1 Gambar & caption
 
@@ -114,9 +124,10 @@ draft: false
 ---
 title: "Pengenalan Kecerdasan Artifisial untuk Kelas X"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z"
 description: "Konsep dasar AI, contoh penggunaan, dan batasannya untuk siswa SMA."
 kelas: "X"
-elemen: "BK"
+elemen: "BK" # pilih elemen mapel paling relevan: BK|TIK|SK|JKI|AD|AP|DSI|PLB|Lainnya (bukan "AI")
 topik: ["ai", "literasi-digital"]
 tags: ["informatika-sma", "ai", "kelas-x"]
 sumber:
@@ -132,6 +143,7 @@ draft: false
 ---
 title: "Cara menilai jawaban AI dengan kritis"
 date: 2026-12-20
+publishedAt: "2026-12-20T12:00:00Z"
 description: "Panduan singkat memeriksa akurasi jawaban AI untuk guru dan siswa."
 kelas: "Umum"
 elemen: "AI-Umum"

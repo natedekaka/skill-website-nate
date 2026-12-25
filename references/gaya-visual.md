@@ -26,7 +26,7 @@ Nada: **modern, terang, akademik**. Tujuan: nyaman dibaca siswa/guru, terlihat r
 }
 ```
 
-Mode gelap opsional (fase lanjut). Default terang.
+Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.css`); default terang.
 
 ## 3. Tipografi
 
@@ -121,12 +121,15 @@ Contoh:
 
 ## 8. Sistem Tema (Terintegrasi)
 
-Situs mendukung 5 tema yang dapat diganti pengguna via dropdown header atau menekan tombol `T`:
+Situs mendukung **8 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
 1. **Terang** (Default, slate/teal bersih)
 2. **Kertas** (Warm paper, aksen amber)
 3. **Laut** (Soft blue, aksen blue)
 4. **Hutan** (Soft green, aksen green)
-5. **Gelap** (Dark slate, aksen teal)
+5. **Ungu** (Aksen ungu)
+6. **Pink** (Aksen pink)
+7. **Kuning** (Aksen kuning)
+8. **Gelap** (Dark slate, aksen teal)
 
 Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 

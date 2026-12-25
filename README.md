@@ -30,7 +30,7 @@ tentang berpikir komputasional untuk website Nate"*.
 | `SKILL.md` | Aturan utama, identitas proyek, cakupan konten, workflow desain → posting |
 | `references/arsitektur.md` | Stack, rute, struktur folder, tema & responsif, batas situs |
 | `references/konten-model.md` | Skema frontmatter kegiatan & artikel (ID/EN) + contoh |
-| `references/gaya-visual.md` | Nada visual modern-terang-akademik, token warna, komponen, 5 tema, responsif |
+| `references/gaya-visual.md` | Nada visual modern-terang-akademik, token warna, komponen, 8 tema, responsif |
 | `references/posting-sop.md` | Alur cepat, checklist pra-publish, aturan sumber, git & rollback |
 | `references/prompts-posting.md` | Prompt siap pakai per menu: Kelas X/XI/XII, AI SMA, AI Umum, topik lain, kegiatan, terjemahan EN, revisi |
 | `templates/artikel-template.md` | Kerangka satu artikel pembelajaran |
@@ -41,10 +41,11 @@ tentang berpikir komputasional untuk website Nate"*.
 
 - **Konten**: kegiatan mengajar/sekolah + catatan personal; artikel Informatika
   SMA Kelas X, XI, XII; dan AI (SMA + Umum).
-- **Situs**: Astro + Tailwind (SSG), Markdown di Git, deploy GitHub Actions →
-  GitHub Pages.
-- **UI**: dwibahasa Indonesia/Inggris (`/en/...`, toggle `ID | EN`), 5 tema
-  (Terang, Kertas, Laut, Hutan, Gelap; shortcut `T`), responsif HP/tablet.
+- **Situs**: Astro 7 + Tailwind CSS v4 (SSG), Markdown di Git, deploy GitHub
+  Actions → GitHub Pages.
+- **UI**: dwibahasa Indonesia/Inggris (`/en/...`, toggle `ID | EN`), pencarian
+  client-side `/cari/` & `/en/cari/`, 8 tema (Terang, Kertas, Laut, Hutan,
+  Ungu, Pink, Kuning, Gelap; shortcut `T`), responsif HP/tablet.
 - **Sumber**: prioritas resmi Kemendikdasmen/Kemendikbudristek; sumber luar
   kredibel wajib atribusi; topik AI cepat berubah wajib tanggal akses/versi.
 
@@ -67,7 +68,7 @@ Prompt lengkap per menu ada di `references/prompts-posting.md`.
 1. Tentukan tipe: kegiatan atau artikel (artikel wajib kelas/topik/sumber).
 2. Buat draft dari template di path yang benar.
 3. Tulis/rapikan isi (materi SMA boleh dibantu `skill-agent-guru-informatika-sma`).
-4. Cek lokal: frontmatter, gambar/alt, link, `npm run build`.
+4. Cek lokal: frontmatter (termasuk `publishedAt` unik bila tanggal sama), gambar/alt, link, `npm run build` (termasuk `check:order`), `npm run check:i18n -- --strict`.
 5. Minta persetujuan sebelum commit/push/deploy.
 6. Push → GitHub Actions deploy → verifikasi URL live.
 

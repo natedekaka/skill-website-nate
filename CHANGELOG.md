@@ -1,5 +1,14 @@
 # Changelog — skill-website-nate
 
+## 0.10.0 — 2026-12-25
+
+- Tambah aturan **`publishedAt` unik** bila beberapa posting berbagi `date` sama + `npm run check:order` (dipanggil di `npm run build`) di `SKILL.md`, `references/konten-model.md`, `references/posting-sop.md`, `references/prompts-posting.md`, `references/arsitektur.md`, dan kedua template.
+- Tegaskan **referensi dirender otomatis** dari frontmatter `sumber`; hapus `## Referensi` dari template/struktur/prompt dan tambah checklist anti-heading-ganda.
+- Perjelas `elemen`: AI SMA pakai elemen mapel relevan (`BK|TIK|SK|JKI|AD|AP|DSI|PLB|Lainnya`), AI Umum pakai `AI-Umum`; kode `"AI"` tidak dipakai.
+- Perjelas `check:i18n`: default warning-only, `npm run check:i18n -- --strict` untuk gagal; posting ID tanpa `lang`, EN wajib `lang: en`.
+- Perbarui fakta repo: **8 tema** (tambah Ungu, Pink, Kuning), Astro 7.5.2 + Node >=22.23.4, empat koleksi ID/EN (`content/en/...`), rute `/cari/` & `/en/cari/` dengan indeks client-side, struktur folder `scripts/` + `src/content.config.ts`.
+- Perbaiki path gambar template kegiatan ke `/images/kegiatan/<slug>/cover.webp`.
+
 ## 0.9.0 — 2026-12-25
 
 - Header HP (≤640px) jadi **single-row**: brand kiri, kanan hanya Cari ikon-saja + hamburger bulat 40px (±58px); ID/EN dan pemilih tema pindah ke drawer bagian **Pengaturan** (`references/gaya-visual.md`).

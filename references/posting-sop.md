@@ -6,12 +6,13 @@
 2. **Tentukan metadata**:
    - Kegiatan: judul, tanggal, jenis, ringkasan.
    - Artikel: judul, tanggal, kelas (X/XI/XII/Umum), elemen, topik, ringkasan, sumber.
+   - Bila beberapa posting berbagi `date` yang sama: tentukan `publishedAt` unik (ISO UTC).
 3. **Siapkan path file**:
    - `content/kegiatan/YYYY/MM/<slug>.md`
    - `content/artikel/YYYY/MM/<slug>.md`
 4. **Salin template** dari `templates/`.
-5. **Tulis isi** dengan struktur yang disarankan.
-6. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n`.
+5. **Tulis isi** dengan struktur yang disarankan (referensi artikel cukup di frontmatter `sumber`, jangan tulis `## Referensi` di body).
+6. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
 7. **Verifikasi** (lihat checklist).
 8. **Minta persetujuan** sebelum commit/push/deploy.
 9. **Push** ke branch utama → GitHub Actions deploy.
@@ -23,14 +24,17 @@
 - [ ] Judul jelas dan tidak clickbait.
 - [ ] `description` ringkas dan jujur.
 - [ ] Tanggal benar (ISO `YYYY-MM-DD`).
+- [ ] Bila beberapa posting berbagi `date` yang sama: setiap posting punya `publishedAt` unik (ISO UTC) dan `npm run check:order` lolos.
 - [ ] Slug/path rapi.
 - [ ] Isi sesuai struktur minimal.
 - [ ] Tidak ada data pribadi sensitif.
 
 ### Artikel (tambahan)
 - [ ] `kelas` benar (`X/XI/XII/Umum`).
+- [ ] `elemen` valid (`BK|TIK|SK|JKI|AD|AP|DSI|PLB|AI-Umum|Lainnya`); AI SMA pakai elemen mapel relevan, AI Umum pakai `AI-Umum` (bukan `"AI"`).
 - [ ] `topik` berisi `ai` bila artikel AI.
-- [ ] Sumber dicantumkan (nama + URL).
+- [ ] Sumber dicantumkan di frontmatter `sumber` (nama + URL valid + catatan).
+- [ ] Tidak ada `## Referensi`/`## References` manual di body (referensi dirender otomatis dari `sumber`; cek tidak ada heading ganda di build).
 - [ ] Sumber resmi Kemendikdasmen diprioritaskan untuk materi kurikulum SMA.
 - [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
 - [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.
@@ -39,7 +43,8 @@
 - [ ] Versi EN ada di `content/en/...` dengan path & slug sama dan `lang: en`.
 - [ ] Judul, deskripsi, isi, tabel, caption, dan alt text gambar sudah diterjemahkan; kode/nama sumber tidak diubah.
 - [ ] Tidak ada klaim/contoh/sumber baru yang ditambahkan di versi EN.
-- [ ] `npm run check:i18n` bersih untuk konten terbit (sisa hanya draft, jika ada).
+- [ ] `npm run check:i18n -- --strict` bersih untuk konten terbit (tanpa `--strict`, script hanya memberi peringatan dan exit 0).
+- [ ] Posting ID tidak perlu `lang` (default `id`); versi EN wajib `lang: en` dan `publishedAt` sama dengan versi ID.
 - [ ] Halaman `/en/` menampilkan badge "English version coming soon" untuk posting yang belum diterjemahkan (jika ada).
 
 ### Gambar & media
@@ -52,18 +57,18 @@
 - [ ] Tidak ada data pribadi, wajah tanpa izin, atau dokumen rahasia.
 
 ### Teknis
-- [ ] Frontmatter YAML valid.
-- [ ] Gambar ada, path benar, alt text bermakna.
+- [ ] Frontmatter YAML valid (termasuk `sumber[].url` valid dan `publishedAt` unik bila perlu).
+- [ ] Gambar ada, path benar (`/images/<koleksi>/<slug>/...`), alt text bermakna.
 - [ ] Link tidak rusak (spot check).
-- [ ] Build lokal lolos (`npm run build`).
-- [ ] Tampilan dicek desktop + tablet + HP (breakpoint <=980px, <=640px, <=420px).
+- [ ] Build lokal lolos (`npm run build`, sekaligus menjalankan `npm run check:order`).
+- [ ] Tampilan dicek desktop + tablet + HP (breakpoint <=980px, <=640px, <=420px), termasuk halaman `/cari/` dan `/en/cari/`.
 - [ ] Navigasi di HP menggunakan hamburger drawer (tombol buka/tutup, slide dari kanan, on top sepenuh layar), tidak overflow header, tutup via X / klik di luar / ESC.
 - [ ] Drawer diletakkan di luar `<header>` agar `position: fixed` relatif viewport.
 - [ ] Header HP (≤640px) 1 baris: brand kiri; kanan Cari ikon-saja + hamburger, keduanya tombol bulat 40px; tinggi ±58px; tidak overflow di layar ≤360px; tombol cari punya `aria-label`.
 - [ ] Drawer HP memuat link navigasi + section Pengaturan (Bahasa ID/EN & Tema); ganti tema dari drawer menyinkronkan select header; shortcut `T` tetap satu siklus; tombol tutup tidak menimpa link.
 - [ ] Footer: kolom Halaman 2×2 (1 kolom di HP), pill RSS/GitHub, CTA Cari Artikel, bottom bar copyright + Kembali ke atas (`#top`) berfungsi.
 - [ ] Gambar/tabel/kode tidak overflow di layar kecil.
-- [ ] Semua 5 tema (Terang, Kertas, Laut, Hutan, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
+- [ ] Semua 8 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
 - [ ] Shortcut `T` tidak mengganggu saat mengetik di input/textarea.
 
 ## C. Aturan sumber
@@ -74,11 +79,14 @@
 - **Tidak boleh**: mengarang sumber, mengutip fiktif, menyatakan rumor sebagai fakta.
 - **Gambar**: cantumkan sumber, URL, tanggal akses, dan lisensi di caption; jangan mengandalkan `alt` saja.
 
-Format referensi sederhana:
-```md
-## Referensi
-- Nama dokumen/sumber. URL. (catatan: resmi/akses YYYY-MM-DD/versi)
+Format referensi di frontmatter (bukan heading `## Referensi` di body):
+```yaml
+sumber:
+  - nama: "Nama dokumen/sumber"
+    url: "https://..."
+    catatan: "resmi/akses YYYY-MM-DD/versi"
 ```
+Halaman detail merender daftar ini otomatis di bawah isi artikel dengan heading `Referensi` (ID) / `References` (EN).
 
 ## D. Git & publish
 

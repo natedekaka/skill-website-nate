@@ -7,7 +7,7 @@ Dokumen ini mengunci keputusan teknis. Untuk langkah scaffold/deploy detail, iku
 | Aspek | Keputusan |
 |---|---|
 | Jenis | Website statis (SSG) |
-| Stack default | Astro 4 + Tailwind CSS v4 + TypeScript |
+| Stack default | Astro 7.5.2 + Tailwind CSS v4 + TypeScript (Node >=22.23.4) |
 | Output | HTML statis di `dist/` |
 | Hosting | GitHub Pages |
 | CI/CD | GitHub Actions (`.github/workflows/pages.yml`) |
@@ -15,11 +15,11 @@ Dokumen ini mengunci keputusan teknis. Untuk langkah scaffold/deploy detail, iku
 | URL awal | `https://natedekaka.github.io/` |
 | Domain kustom | Belum. Nanti opsional via Cloudflare DNS |
 | Base path | Tidak dipakai (`base` kosong) karena user site disajikan di root |
+| Bahasa | Indonesia (`lang="id"`) + Inggris (`/en/...`, `lang="en"`) |
+| Konten | Markdown + frontmatter di `content/` (ID) dan `content/en/` (EN) |
 
 ### Catatan base path
 Karena repo bernama `<username>.github.io`, GitHub Pages menyajikannya langsung di `https://natedekaka.github.io/`. Helper `withBase()` di `src/lib/i18n.ts` tetap ada dan otomatis tidak menambah prefix saat `base` kosong; bila kelak pindah ke project site/subpath, cukup set `base` di `astro.config.mjs`.
-| Bahasa | Indonesia (`lang="id"`) |
-| Konten | Markdown + frontmatter di `content/` |
 
 ## 2. Struktur folder proyek (target)
 
@@ -28,17 +28,25 @@ natedekaka.github.io/
 ├── .github/workflows/pages.yml
 ├── content/
 │   ├── kegiatan/YYYY/MM/<slug>.md
-│   └── artikel/YYYY/MM/<slug>.md
+│   ├── artikel/YYYY/MM/<slug>.md
+│   └── en/
+│       ├── kegiatan/YYYY/MM/<slug>.md
+│       └── artikel/YYYY/MM/<slug>.md
 ├── public/
 │   ├── favicon.svg
 │   ├── og-default.png
 │   └── images/
+├── scripts/
+│   ├── check-i18n.mjs
+│   └── check-order.mjs
 ├── src/
 │   ├── components/
+│   ├── content.config.ts
 │   ├── layouts/
 │   ├── pages/
 │   │   ├── index.astro
 │   │   ├── tentang.astro
+│   │   ├── cari.astro
 │   │   ├── kegiatan/index.astro
 │   │   ├── kegiatan/[...slug].astro
 │   │   ├── artikel/index.astro
@@ -48,6 +56,9 @@ natedekaka.github.io/
 │   │   ├── kelas/xii.astro
 │   │   ├── topik/[topik].astro
 │   │   ├── rss.xml.ts
+│   │   ├── search-id.json.ts
+│   │   ├── search-en.json.ts
+│   │   ├── en/ (mirror semua rute di atas)
 │   │   └── 404.astro
 │   ├── styles/
 │   │   ├── global.css
@@ -58,7 +69,7 @@ natedekaka.github.io/
 └── README.md
 ```
 
-Catatan: gambar per posting boleh disimpan satu folder dengan Markdown-nya.
+Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan satu folder dengan Markdown.
 
 ## 3. Rute & perilaku
 
@@ -69,15 +80,20 @@ Catatan: gambar per posting boleh disimpan satu folder dengan Markdown-nya.
 - `/kelas/x|xi|xii/`: filter `kelas`.
 - `/topik/ai/`: filter topik/tag `ai`.
 - `/topik/<topik>/`: filter topik lain.
+- `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags); `/en/cari/` memakai `search-en.json.ts`.
+- Semua rute punya pasangan `/en/...` (bahasa Inggris).
+- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`).
 - `/rss.xml`: feed posting terbaru.
 - 404: ramah, ada tautan balik ke beranda.
 
 ## 4. Koleksi konten
 
-Dua koleksi: `kegiatan` dan `artikel`.
+Empat koleksi: `kegiatan`, `artikel`, `kegiatanEn`, `artikelEn` (didefinisikan di `src/content.config.ts`; pasangan EN memakai schema yang sama).
 - Slug dibentuk dari path file (`YYYY/MM/slug`).
-- `draft: true` tidak ditampilkan di listing/production build (sesuai konfigurasi koleksi).
+- `draft: true` tidak ditampilkan di listing/production build.
 - Listing di-generate dari koleksi, bukan ditulis manual.
+- Urutan terbaru dulu memakai `publishedAt` bila ada, lalu `date`, lalu `id` (`src/lib/content.ts`); `npm run check:order` (dipanggil di `npm run build`) gagal bila ada posting dengan `date` sama tanpa `publishedAt` unik.
+- `npm run check:i18n` melaporkan posting ID tanpa versi EN (warning-only; `-- --strict` untuk gagal).
 
 ## 5. Navigasi
 
@@ -113,5 +129,5 @@ Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 
 ## 9. Fitur Tema & Responsif (Standar Baru)
 
-- **Sistem Tema**: 5 pilihan tema (Terang, Kertas, Laut, Hutan, Gelap) dengan mekanisme token CSS (`--color-*`), tersimpan di `localStorage` (`site-theme`), tombol siklus `T` (klik atau shortcut keyboard `T`), dan script anti-flash di `<head>`.
+- **Sistem Tema**: 8 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) dengan token CSS (`--color-*` di `src/styles/tokens.css`), tersimpan di `localStorage` (`site-theme`), pemilih dropdown di header (desktop) / drawer bagian Pengaturan (HP), tombol siklus `T`, dan script anti-flash di `<head>`.
 - **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 1 baris (brand + Cari & hamburger bulat; ID/EN & tema di drawer bagian Pengaturan), footer responsif (3→2→2 kolom), serta elemen gambar/tabel/kode yang aman dan tidak overflow.
