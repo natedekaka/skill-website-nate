@@ -84,6 +84,8 @@ Dua koleksi: `kegiatan` dan `artikel`.
 Header: Beranda, Artikel, Kelas (X/XI/XII), AI, Kegiatan, Tentang.
 Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 
+- **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
+
 ## 6. SEO & metadata
 
 - `title` unik per halaman.

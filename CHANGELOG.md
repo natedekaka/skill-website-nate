@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.7.0 — 2026-12-25
+
+- Tambah dokumentasi hamburger drawer navigasi mobile: tombol hamburger (≤640px), drawer slide-in dari kanan on top sepenuh layar, tutup via X / klik di luar / ESC, aksesibilitas `aria-*`, dan token warna tema (`references/gaya-visual.md`).
+- Catatan teknis: drawer diletakkan di luar `<header>` agar `position: fixed` relatif viewport, bukan terkena efek `backdrop-filter` header (`references/arsitektur.md`).
+- Perbarui checklist pra-publish: navigasi HP menggunakan hamburger drawer dan drawer di luar `<header>` (`references/posting-sop.md`).
+
 ## 0.6.0 — 2026-12-22
 
 - Kebijakan gambar diperluas: selain SVG orisinal, foto/ilustrasi unduhan dan screenshot boleh dipakai dengan syarat sumber, tanggal akses, lisensi, dan caption.
