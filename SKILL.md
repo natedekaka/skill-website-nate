@@ -114,7 +114,7 @@ Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visu
 - Sans modern untuk UI/isi; monospace untuk kode.
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
 - **Tema**: sediakan pemilih tema berbasis token CSS (minimal terang + gelap; standar proyek Nate: Terang, Kertas, Laut, Hutan, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`.
-- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 2 baris (tools Cari ikon-saja, ID/EN, Tema sejajar hamburger); gambar/tabel/kode tidak overflow.
+- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow.
 - **Gambar**: SVG orisinal untuk diagram; foto/screenshot dari sumber berlisensi dengan caption kredit (detail: `references/gaya-visual.md`).
 
 ## Workflow desain → posting

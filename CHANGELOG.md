@@ -1,5 +1,13 @@
 # Changelog — skill-website-nate
 
+## 0.9.0 — 2026-12-25
+
+- Header HP (≤640px) jadi **single-row**: brand kiri, kanan hanya Cari ikon-saja + hamburger bulat 40px (±58px); ID/EN dan pemilih tema pindah ke drawer bagian **Pengaturan** (`references/gaya-visual.md`).
+- Catatan teknis `ThemePicker`: prop `id` untuk select unik (header & drawer), guard `window.__siteThemeInit` + sinkronisasi semua `.theme-select` dan shortcut `T` satu listener; drawer `padding-top` + tombol tutup bulat (`references/arsitektur.md`).
+- Dokumentasikan upgrade footer: band surface, brand lockup + CTA Cari Artikel, kolom Halaman chip 2×2, pill RSS/GitHub, bottom bar copyright + `#top`.
+- Perbarui checklist pra-publish: header HP single-row, Pengaturan di drawer, dan footer (`references/posting-sop.md`).
+- Selaraskan `SKILL.md`, `references/arsitektur.md` §9, dan `references/gaya-visual.md` §9 dengan layout terbaru.
+
 ## 0.8.0 — 2026-12-25
 
 - Dokumentasikan layout header HP dua baris: brand di atas, tools (Cari ikon-saja, ID/EN, Tema) sejajar dengan hamburger di kanan, tinggi header lebih ringkas (`references/gaya-visual.md`).

@@ -59,7 +59,9 @@
 - [ ] Tampilan dicek desktop + tablet + HP (breakpoint <=980px, <=640px, <=420px).
 - [ ] Navigasi di HP menggunakan hamburger drawer (tombol buka/tutup, slide dari kanan, on top sepenuh layar), tidak overflow header, tutup via X / klik di luar / ESC.
 - [ ] Drawer diletakkan di luar `<header>` agar `position: fixed` relatif viewport.
-- [ ] Header HP (≤640px) 2 baris: tools (Cari ikon-saja, ID/EN, Tema) sejajar hamburger di kanan; tinggi ringkas; tidak overflow di layar ≤360px; tombol cari punya `aria-label`.
+- [ ] Header HP (≤640px) 1 baris: brand kiri; kanan Cari ikon-saja + hamburger, keduanya tombol bulat 40px; tinggi ±58px; tidak overflow di layar ≤360px; tombol cari punya `aria-label`.
+- [ ] Drawer HP memuat link navigasi + section Pengaturan (Bahasa ID/EN & Tema); ganti tema dari drawer menyinkronkan select header; shortcut `T` tetap satu siklus; tombol tutup tidak menimpa link.
+- [ ] Footer: kolom Halaman 2×2 (1 kolom di HP), pill RSS/GitHub, CTA Cari Artikel, bottom bar copyright + Kembali ke atas (`#top`) berfungsi.
 - [ ] Gambar/tabel/kode tidak overflow di layar kecil.
 - [ ] Semua 5 tema (Terang, Kertas, Laut, Hutan, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
 - [ ] Shortcut `T` tidak mengganggu saat mengetik di input/textarea.

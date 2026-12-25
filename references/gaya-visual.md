@@ -38,8 +38,8 @@ Mode gelap opsional (fase lanjut). Default terang.
 ## 4. Komponen UI
 
 - **Header**: logo/teks situs "Catatan AI dan Informatika Nate", nav sederhana.
-- **Header HP (≤640px)**: dua baris — baris 1 brand; baris 2 alat (Cari ikon-saja, toggle bahasa ID/EN, pemilih tema) sejajar dengan tombol hamburger di kanan (`.nav-right` `flex-direction: row-reverse`, `align-items: center`, `gap: 0.5rem`). `.nav-tools` menyusut sesuai konten (`width: auto; flex: 0 1 auto; flex-wrap: nowrap`), pemisah `.nav-tools-sep` disembunyikan, `.theme-select` dipadatkan (`max-width: 110px`), `.nav` padding `0.6rem 0` + gap `0.5rem` agar tinggi header hemat. Tombol cari ikon-saja wajib `aria-label` (Cari/Search) dan target sentuh ≥40px. Desktop/tablet (>640px) tidak berubah.
-- **Hamburger drawer (mobile ≤640px)**: tombol hamburger di ujung kanan baris alat HP; klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpanggi header). Drawer berisi semua link navigasi; search, pengbahasa ID/EN, dan pemilih tema tetap di baris alat header. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
+- **Header HP (≤640px)**: **satu baris** — brand di kiri; di kanan hanya dua tombol bulat 40px: Cari ikon-saja (`aria-label` Cari/Search) dan hamburger. `.nav-right` `flex: 0 0 auto; flex-basis: auto; flex-direction: row-reverse; align-items: center; gap: 0.5rem`; `.nav` `flex-wrap: nowrap; align-items: center; padding: 0.55rem 0` (saat scrolled `0.4rem 0`). `.nav-tools` dibuat transparan tanpa border/padding di HP; `.nav-tools-sep`, `.nav-tools .lang-switch`, dan `.nav-tools .theme-picker` disembunyikan (`display: none`) — toggle bahasa ID/EN dan pemilih tema pindah ke drawer. Tinggi header ±58px. Desktop/tablet (>640px) tidak berubah (search + ID/EN + tema tetap di header).
+- **Hamburger drawer (mobile ≤640px)**: tombol hamburger bulat di ujung kanan header HP; klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpotong header). Drawer berisi semua link navigasi + section **Pengaturan** di bawah (toggle bahasa ID/EN dan pemilih tema), dipisah garis. Drawer punya `padding-top: 3.25rem` dan tombol tutup bulat 40px agar tidak menimpa link pertama. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
 - **Hero beranda**: nama situs + tagline + 2 CTA (Baca Artikel, Lihat Kegiatan).
 - **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik.
 - **Badge kelas**:
@@ -51,7 +51,7 @@ Mode gelap opsional (fase lanjut). Default terang.
 - **Callout**: Tujuan belajar, Catatan penting, Perlu verifikasi, Latihan.
 - **Blok kode**: kontras baik, tombol salin (opsional).
 - **TOC**: untuk artikel panjang.
-- **Footer**: deskripsi singkat, tautan, RSS, GitHub.
+- **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 
 ## 5. Gambar & media
 
@@ -133,6 +133,7 @@ Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 ## 9. Responsivitas HP & Tablet
 
 - **Mobile-first & Fluid**: Ukuran font memakai `clamp()`, kontainer fleksibel, padding menyesuaikan layar kecil.
-- **Header & Navigasi**: Di HP (≤640px) header 2 baris: brand di atas; baris alat berisi Cari (ikon-saja, `aria-label`), ID/EN, Tema sejajar dengan tombol hamburger di kanan. Hamburger membuka drawer slide-in dari kanan berisi link navigasi (on top, tutup via X / klik di luar / ESC). Tinggi header dihemat lewat padding/gap rapat dan kontrol ringkas.
+- **Header & Navigasi**: Di HP (≤640px) header **1 baris** (±58px): brand di kiri; kanan hanya Cari ikon-saja (`aria-label`) dan hamburger, keduanya tombol bulat 40px. Hamburger membuka drawer slide-in dari kanan berisi link navigasi + section **Pengaturan** (Bahasa ID/EN & Tema) di bawah; on top, tutup via X bulat / klik di luar / ESC. Tinggi header dihemat lewat padding rapat dan kontrol ringkas.
+- **Footer**: band surface dengan brand lockup, CTA Cari Artikel, kolom Halaman (chip 2×2) dan Tautan (pill ikon), plus bottom bar copyright + Kembali ke atas (`#top`). Di tablet 2 kolom (brand span penuh), di HP brand penuh + 2 kolom tautan dan bottom bar menumpuk.
 - **Media & Tabel**: Gambar, blok kode (`pre`), dan tabel otomatis mendukung *scroll* horizontal tanpa merusak layout halaman.
 - **Sentuhan**: Tombol dan elemen interaktif dirancang ramah sentuh (tinggi minimum ~40–44px).

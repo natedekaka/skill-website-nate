@@ -85,7 +85,9 @@ Header: Beranda, Artikel, Kelas (X/XI/XII), AI, Kegiatan, Tentang.
 Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 
 - **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
-- **Header HP dua baris**: pada ≤640px, `.nav-right` menjadi satu baris `row-reverse` berisi `.nav-tools` (Cari ikon-saja, ID/EN, Tema) di kiri dan `.nav-toggle` di kanan; `.nav-right > nav` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Hanya berlaku di media query HP; desktop/tablet tidak berubah.
+- **Header HP single-row**: pada ≤640px, `.nav` menjadi satu baris (`flex-wrap: nowrap; align-items: center; padding: 0.55rem 0`), brand di kiri, `.nav-right` `flex: 0 0 auto; flex-basis: auto; row-reverse` berisi `.nav-tools` (hanya Cari ikon-saja; lang-switch & theme-picker header disembunyikan) dan `.nav-toggle` bulat 40px di kanan. `.nav-right > nav` dan `.nav-links` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Desktop/tablet tidak berubah.
+- **Pengaturan di drawer + sinkronisasi tema**: drawer memuat link navigasi lalu `.drawer-settings` (Bahasa + `ThemePicker` dengan prop `id="theme-select-drawer"`). `ThemePicker` menerima prop `id` agar ID select unik, dan script inisialisasinya memakai guard global `window.__siteThemeInit` + inisialisasi `DOMContentLoaded`: satu listener `T`, `querySelectorAll('.theme-select')` disinkronkan saat tema berubah. Drawer memakai `padding-top: 3.25rem` + tombol tutup bulat agar tidak menimpa link pertama.
+- **Footer**: grid 3 kolom (brand 1.7fr + Halaman 1fr + Tautan 1fr); `#top` dipasang di `<body>`; teks footer (Halaman/Tautan/CTA/Back to top/Pengaturan) di `i18n.ts`; animasi hover dimatikan pada `prefers-reduced-motion`.
 
 ## 6. SEO & metadata
 
@@ -112,4 +114,4 @@ Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 ## 9. Fitur Tema & Responsif (Standar Baru)
 
 - **Sistem Tema**: 5 pilihan tema (Terang, Kertas, Laut, Hutan, Gelap) dengan mekanisme token CSS (`--color-*`), tersimpan di `localStorage` (`site-theme`), tombol siklus `T` (klik atau shortcut keyboard `T`), dan script anti-flash di `<head>`.
-- **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 2 baris (tools sejajar hamburger), serta elemen gambar/tabel/kode yang aman dan tidak overflow.
+- **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 1 baris (brand + Cari & hamburger bulat; ID/EN & tema di drawer bagian Pengaturan), footer responsif (3→2→2 kolom), serta elemen gambar/tabel/kode yang aman dan tidak overflow.
