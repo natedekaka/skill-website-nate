@@ -85,6 +85,7 @@ Header: Beranda, Artikel, Kelas (X/XI/XII), AI, Kegiatan, Tentang.
 Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 
 - **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
+- **Header HP dua baris**: pada ≤640px, `.nav-right` menjadi satu baris `row-reverse` berisi `.nav-tools` (Cari ikon-saja, ID/EN, Tema) di kiri dan `.nav-toggle` di kanan; `.nav-right > nav` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Hanya berlaku di media query HP; desktop/tablet tidak berubah.
 
 ## 6. SEO & metadata
 
@@ -111,4 +112,4 @@ Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
 ## 9. Fitur Tema & Responsif (Standar Baru)
 
 - **Sistem Tema**: 5 pilihan tema (Terang, Kertas, Laut, Hutan, Gelap) dengan mekanisme token CSS (`--color-*`), tersimpan di `localStorage` (`site-theme`), tombol siklus `T` (klik atau shortcut keyboard `T`), dan script anti-flash di `<head>`.
-- **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi horizontal scroll di HP, serta elemen gambar/tabel/kode yang aman dan tidak overflow.
+- **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 2 baris (tools sejajar hamburger), serta elemen gambar/tabel/kode yang aman dan tidak overflow.

@@ -1,5 +1,13 @@
 # Changelog — skill-website-nate
 
+## 0.8.0 — 2026-12-25
+
+- Dokumentasikan layout header HP dua baris: brand di atas, tools (Cari ikon-saja, ID/EN, Tema) sejajar dengan hamburger di kanan, tinggi header lebih ringkas (`references/gaya-visual.md`).
+- Catatan teknis `.nav-right` `row-reverse` + `.nav-tools` ringkas di media query ≤640px (`references/arsitektur.md`).
+- Perbarui checklist: header HP 2 baris & tombol cari ber-`aria-label` (`references/posting-sop.md`).
+- Koreksi isi drawer: drawer hanya berisi link navigasi; tools tetap di header HP.
+- Selaraskan `SKILL.md` dan `references/arsitektur.md` §9: navigasi HP hamburger drawer + header 2 baris (bukan horizontal scroll).
+
 ## 0.7.0 — 2026-12-25
 
 - Tambah dokumentasi hamburger drawer navigasi mobile: tombol hamburger (≤640px), drawer slide-in dari kanan on top sepenuh layar, tutup via X / klik di luar / ESC, aksesibilitas `aria-*`, dan token warna tema (`references/gaya-visual.md`).

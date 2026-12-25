@@ -38,7 +38,8 @@ Mode gelap opsional (fase lanjut). Default terang.
 ## 4. Komponen UI
 
 - **Header**: logo/teks situs "Catatan AI dan Informatika Nate", nav sederhana.
-- **Hamburger drawer (mobile ≤640px)**: tombol hamburger muncul di HP, klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpanggi header). Dalam drawer ada semua link navigasi, search, pengbahasa ID/EN, dan pemilih tema. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua 5 tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
+- **Header HP (≤640px)**: dua baris — baris 1 brand; baris 2 alat (Cari ikon-saja, toggle bahasa ID/EN, pemilih tema) sejajar dengan tombol hamburger di kanan (`.nav-right` `flex-direction: row-reverse`, `align-items: center`, `gap: 0.5rem`). `.nav-tools` menyusut sesuai konten (`width: auto; flex: 0 1 auto; flex-wrap: nowrap`), pemisah `.nav-tools-sep` disembunyikan, `.theme-select` dipadatkan (`max-width: 110px`), `.nav` padding `0.6rem 0` + gap `0.5rem` agar tinggi header hemat. Tombol cari ikon-saja wajib `aria-label` (Cari/Search) dan target sentuh ≥40px. Desktop/tablet (>640px) tidak berubah.
+- **Hamburger drawer (mobile ≤640px)**: tombol hamburger di ujung kanan baris alat HP; klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpanggi header). Drawer berisi semua link navigasi; search, pengbahasa ID/EN, dan pemilih tema tetap di baris alat header. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
 - **Hero beranda**: nama situs + tagline + 2 CTA (Baca Artikel, Lihat Kegiatan).
 - **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik.
 - **Badge kelas**:
@@ -132,6 +133,6 @@ Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 ## 9. Responsivitas HP & Tablet
 
 - **Mobile-first & Fluid**: Ukuran font memakai `clamp()`, kontainer fleksibel, padding menyesuaikan layar kecil.
-- **Header & Navigasi**: Menu navigasi di HP menggunakan **hamburger drawer**: tombol hamburger muncul, klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpanggi header). Link navigasi, search, pengbahasa ID/EN, dan pemilih tema ada di dalam drawer. Tutup via tombol X, klik di luar drawer, atau ESC.
+- **Header & Navigasi**: Di HP (≤640px) header 2 baris: brand di atas; baris alat berisi Cari (ikon-saja, `aria-label`), ID/EN, Tema sejajar dengan tombol hamburger di kanan. Hamburger membuka drawer slide-in dari kanan berisi link navigasi (on top, tutup via X / klik di luar / ESC). Tinggi header dihemat lewat padding/gap rapat dan kontrol ringkas.
 - **Media & Tabel**: Gambar, blok kode (`pre`), dan tabel otomatis mendukung *scroll* horizontal tanpa merusak layout halaman.
 - **Sentuhan**: Tombol dan elemen interaktif dirancang ramah sentuh (tinggi minimum ~40–44px).
