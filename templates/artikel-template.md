@@ -30,18 +30,27 @@ Jelaskan konsep utama dengan bahasa sederhana.
 
 Berikan contoh yang relevan dengan konteks siswa.
 
-## Gambar (opsional)
+## Gambar (diagram SVG + foto real bila topik nyata)
 
-![Alt: deskripsi gambar](/images/artikel/<slug>/<nama>.<ext>)
-*Gambar: [Nama sumber](https://...), diakses YYYY-MM-DD, lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+![Alt: deskripsi diagram](/images/artikel/<slug>/diagram-<nama>.svg)
+*Gambar: diagram orisinal Catatan AI dan Informatika Nate.*
 
-Hapus bagian ini jika tidak ada gambar. Untuk gambar orisinal, caption cukup berisi kredit pembuat.
+![Alt: deskripsi foto nyata objek/perangkat/proses](/images/artikel/<slug>/foto-<subjek>-<konteks>.jpg)
+*Foto: <Penulis/Sumber> · [<Judul/halaman sumber>](https://...) · lisensi: [<Nama lisensi>](https://...) · akses YYYY-MM-DD. (diubah: crop/resize, bila ada).*
+
+Untuk **artikel topik objek/proses/perangkat nyata**, foto real wajib (selain SVG). Jika topik abstrak/tidak ada foto layak: hapus contoh foto dan tulis `Perlu verifikasi: foto real belum ditambahkan` + alasan, lalu konfirmasi ke pengguna sebelum publish. Simpan gambar lokal (`public/images/artikel/<slug>/`), jangan hotlink; lisensi tidak jelas jangan disimpan.
 
 ## Video pembelajaran
 
 [Judul video - Nama kanal](https://www.youtube.com/watch?v=XXXXXXXXXXX)
 
 > Catatan akses: video disematkan dari YouTube (domain privasi `youtube-nocookie`), diperiksa YYYY-MM-DD. Judul/penyedia/ketersediaan dapat berubah. Video dipilih karena relevan dengan materi; bukan pengganti penjelasan artikel.
+
+## Audio pembelajaran (opsional)
+
+[Judul playlist/lagu - Nama kanal](https://www.youtube.com/playlist?list=ABCDEFG)
+
+> Catatan akses: playlist musik untuk atmosfer belajar, diperiksa YYYY-MM-DD. Bisa di-embed youtube-nocookie. Label kelas di video berbeda, konsep relevan sebagai pengantar. *Opsional: tambahkan jika topik membutuhkan referensi musik.*
 
 ## Latihan singkat
 

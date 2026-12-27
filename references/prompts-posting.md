@@ -7,7 +7,7 @@ untuk materi SMA). Salin satu prompt, ganti bagian `[...]`, lalu kirim ke agent.
 
 - Path artikel ID: `content/artikel/YYYY/MM/<slug>.md`
   (EN: `content/en/artikel/YYYY/MM/<slug>.md`, isi `lang: en`).
-- Agent wajib menampilkan **rencana singkat** dulu (judul, slug, kelas, topik, sumber),
+- Agent wajib menampilkan **rencana singkat** dulu (judul, slug, kelas, topik, sumber, rencana gambar/foto real),
   lalu menulis setelah disetujui.
 - Default draft: `draft: true` untuk naskah mentah yang mau ditinjau;
   ubah ke `draft: false` hanya setelah pemilik menyetujui.
@@ -21,6 +21,7 @@ untuk materi SMA). Salin satu prompt, ganti bagian `[...]`, lalu kirim ke agent.
 - **Jangan push/deploy tanpa persetujuan eksplisit.**
 - Sumber: prioritaskan dokumen resmi Kemendikdasmen/Kemendikbudristek;
   sumber luar harus kredibel dan diberi atribusi + tanggal akses.
+- Gambar: SVG orisinal untuk diagram. Untuk **artikel topik objek/proses/perangkat nyata**, wajib sertakan minimal 1 **foto real** berlisensi jelas/karya sendiri (selain SVG) dengan caption atribusi lengkap (penulis/sumber, URL, lisensi, tanggal akses); simpan lokal, jangan hotlink. Jika tidak ada yang layak/aman atau topik murni abstrak: tulis `Perlu verifikasi: foto real belum ditambahkan` + alasan dan minta keputusan pengguna sebelum publish.
 - Bilingual: setiap posting baru/berubah wajib disertai versi EN di
   `content/en/...` (path & slug sama, `lang: en`; posting ID tidak perlu
   `lang`), lalu jalankan `npm run check:i18n -- --strict`.
@@ -36,9 +37,10 @@ Frontmatter: title, date (YYYY-MM-DD), publishedAt (opsional; wajib unik bila da
   elemen: "[kode]", topik: [...], tags: [...], sumber: [...], draft: true
 Struktur isi: Tujuan belajar, Konsep inti, Contoh, Latihan singkat, Ringkasan.
 Referensi: cukup di frontmatter sumber (dirender otomatis; jangan tulis ## Referensi di body).
+Gambar: buat SVG orisinal untuk diagram; jika topik objek/proses/perangkat nyata, tambahkan juga minimal 1 foto real berlisensi jelas/karya sendiri (caption atribusi lengkap, simpan lokal). Jika tidak ada foto layak: tulis "Perlu verifikasi: foto real belum ditambahkan" + alasan dan minta keputusan.
 Bahasa Indonesia; istilah teknis tetap Inggris bila lazim.
 Jangan mengarang sumber/fakta; tandai "Perlu verifikasi" bila belum pasti.
-Tampilkan rencana dulu (judul, slug, kelas, topik, sumber) sebelum menulis file.
+Tampilkan rencana dulu (judul, slug, kelas, topik, sumber, rencana gambar/foto real) sebelum menulis file.
 Setelah disetujui: tulis file, jalankan npm run build, laporkan hasil. Jangan push/deploy.
 ```
 
@@ -179,7 +181,30 @@ Sebelum menulis, tampilkan rencana. Setelah disetujui: tulis file, jalankan npm 
 Jangan push/deploy.
 ```
 
-## 7. Posting Kegiatan (bukan artikel)
+## 7. Tutorial langkah-demi-langkah (artikel format tutorial)
+
+```text
+Gunakan skill skill-website-nate.
+
+Buat satu artikel TUTORIAL langkah-demi-langkah untuk situs Catatan AI dan Informatika Nate.
+Topik: [mis. instalasi tool / praktik jaringan / konfigurasi / proyek kecil]
+Path: content/artikel/YYYY/MM/<slug>.md (EN: content/en/artikel/YYYY/MM/<slug>.md, lang: en)
+Frontmatter wajib:
+- kelas: "[X|XI|XII|Umum]"
+- elemen: "[BK|TIK|SK|JKI|AD|AP|DSI|PLB|AI-Umum|Lainnya]"
+- topik: ["[topik]", "tutorial"]
+- tags: ["informatika-sma", "kelas-[...]", "tutorial", "[topik]"]
+- sumber: minimal 1 (dokumentasi resmi/primer + catatan akses/versi)
+- publishedAt: "YYYY-MM-DDTHH:MM:SSZ" (opsional; wajib unik bila date sama)
+- draft: true
+Struktur wajib: Tujuan, Prasyarat, Alat & bahan, Estimasi waktu & tingkat, Konsep singkat, Langkah-langkah (bernomor; tiap langkah: aksi + hasil yang diharapkan/checkpoint), Verifikasi hasil, Troubleshooting/kesalahan umum (gejala→penyebab→solusi), Tantangan lanjutan, Ringkasan.
+Gambar: SVG orisinal untuk diagram; jika topik objek/proses/perangkat nyata sertakan minimal 1 foto real/screenshot berlisensi/karya sendiri dengan caption atribusi lengkap (simpan lokal). Jika tidak ada foto layak: "Perlu verifikasi: foto real belum ditambahkan" + alasan.
+Video: minimal 1 YouTube relevan/kredibel (link baris sendiri) + catatan akses.
+Keamanan: beri peringatan untuk langkah berisiko (backup/sandbox/lab/VM).
+Tampilkan rencana dulu (judul, slug, kelas, topik, sumber, prasyarat/alat, rencana langkah utama, rencana gambar/foto). Setelah disetujui: tulis file, jalankan npm run build. Jangan push/deploy.
+```
+
+## 8. Posting Kegiatan (bukan artikel)
 
 ```text
 Gunakan skill skill-website-nate.
@@ -195,7 +220,7 @@ Tampilkan rencana dulu. Setelah disetujui: tulis file, jalankan npm run build.
 Jangan push/deploy.
 ```
 
-## 8. Versi Inggris (wajib menyertai setiap posting baru/berubah)
+## 9. Versi Inggris (wajib menyertai setiap posting baru/berubah)
 
 ```text
 Gunakan skill skill-website-nate.
@@ -210,7 +235,7 @@ jangan menulis ## References manual di body (referensi dirender otomatis dari su
 Setelah ditulis, jalankan npm run check:i18n -- --strict lalu npm run build. Jangan push/deploy.
 ```
 
-## 9. Revisi / perbaikan artikel yang sudah ada
+## 10. Revisi / perbaikan artikel yang sudah ada
 
 ```text
 Gunakan skill skill-website-nate.
@@ -229,5 +254,6 @@ Setelah selesai, jalankan npm run check:i18n -- --strict dan npm run build, lalu
 Dengan skill-website-nate: buat draft artikel Kelas X tentang [topik], sumber resmi Kemendikdasmen, draft: true, build, jangan push.
 Dengan skill-website-nate: buat draft artikel AI Umum tentang [topik], kelas Umum, sumber primer + tanggal akses, build, jangan push.
 Dengan skill-website-nate: buat posting kegiatan refleksi [judul], jenis refleksi, draft: true, build, jangan push.
+Dengan skill-website-nate: buat draft artikel TUTORIAL [topik] (langkah berurutan + hasil yang diharapkan + verifikasi + troubleshooting), sumber primer, foto/screenshot bila nyata, build, jangan push.
 Dengan skill-website-nate: terjemahkan artikel [PATH] ke EN di content/en/artikel, build, jangan push.
 ```

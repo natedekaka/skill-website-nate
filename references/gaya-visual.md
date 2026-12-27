@@ -49,23 +49,27 @@ Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.c
   - Umum: slate lembut
   - AI: teal/ungu lembut (konsisten, pilih satu)
 - **Callout**: Tujuan belajar, Catatan penting, Perlu verifikasi, Latihan.
+- **Tutorial**: gunakan callout/label jelas untuk Prasyarat, Alat & bahan, Hasil yang diharapkan, Perhatian/keamanan; langkah bernomor (`### Langkah N — ...`), blok kode untuk perintah, screenshot/foto bukti langkah dengan caption atribusi.
 - **Blok kode**: kontras baik, tombol salin (opsional).
 - **TOC**: untuk artikel panjang.
 - **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 
 ## 5. Gambar & media
 
+Prinsip: **diagram menjelaskan, foto membuktikan**. SVG menjelaskan konsep/alur; foto real menunjukkan objek/proses nyata agar artikel lebih empiris.
+
 ### Tiga jenis gambar
 
 | Jenis | Dipakai untuk | Format | Aturan |
 |---|---|---|---|
 | **SVG orisinal** | Diagram konsep, alur, perbandingan | `.svg` | Default untuk materi penjelasan; warna mengikuti palet situs |
-| **Foto/ilustrasi unduhan** | Berita, kegiatan, profil, produk | `.webp` (atau `.png`/`.jpg` bila perlu) | Hanya dari sumber resmi, CC/public domain, atau press kit; simpan lokal |
+| **Foto real (karya sendiri / berlisensi)** | Objek/perangkat/proses nyata, kegiatan, bukti visual | `.webp` (utama) / `.jpg`/`.png` bila perlu | Untuk **artikel topik nyata wajib minimal 1** (selain SVG). Hanya karya sendiri atau sumber berlisensi jelas (CC/CC0/press kit resmi yang mengizinkan reuse); simpan lokal |
 | **Screenshot** | Tutorial, UI, dokumentasi alat | `.png`/`.webp` | Dari halaman publik atau karya sendiri; potong relevan; tanpa data pribadi |
 
-- Utamakan **SVG orisinal** untuk diagram. Foto dan screenshot dipakai bila menambah bukti/konteks yang tidak bisa digantikan diagram.
+- Utamakan **SVG orisinal** untuk diagram. Tambahkan **foto real** bila topik membahas objek/perangkat/proses nyata (contoh: CPU/RAM/SSD/motherboard = SVG alur + foto komponen nyata).
+- Foto real harus relevan dan menambah bukti/konteks (bukan dekorasi stok). Topik murni abstrak atau tidak ada foto layak/aman/berlisensi jelas → beri `Perlu verifikasi: foto real belum ditambahkan` dan minta keputusan pengguna sebelum publish.
 - Jangan **hotlink** ke situs lain. Unduh, simpan di `public/images/<koleksi>/<slug>/`, catat sumbernya.
-- Nama file deskriptif: `lampu-ai.svg`, bukan `image1.png`.
+- Nama file deskriptif: `diagram-cpu-ram-ssd.svg`, `foto-ram-so-dimm-ddr4.jpg` (bukan `image1.png`).
 
 ### Ukuran & performa
 
@@ -80,11 +84,19 @@ Bedakan:
 - **Alt text** = deskripsi untuk aksesibilitas: apa yang terlihat.
 - **Caption** = konteks + asal-usul: dari mana, kapan, lisensi apa.
 
+Format caption foto real (disarankan):
+`*Foto: <penulis/sumber> · [<judul/halaman sumber>](URL) · lisensi: [<nama lisensi>](URL lisensi) · akses YYYY-MM-DD. (diubah: crop/resize, bila ada).*`
+
 Contoh:
 
 ```md
 ![Diagram alur verifikasi empat langkah](/images/artikel/slug/alur-verifikasi.svg)
-*Gambar: [Nama sumber](https://contoh.com/halaman) · diakses 2026-12-22 · lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*Gambar: diagram orisinal Catatan AI dan Informatika Nate.*
+```
+
+```md
+![Modul RAM laptop SO-DIMM DDR4](/images/artikel/slug/foto-ram-so-dimm-ddr4.jpg)
+*Foto: D-Kuru/Wikimedia Commons · [DDR 4 RAM SO-DIMM 8GB](https://commons.wikimedia.org/wiki/File:DDR_4_RAM_SO-DIMM_8GB_by_Samsung-top_front_PNr%C2%B00838.jpg) · lisensi: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · akses 2026-12-27.*
 ```
 
 ```md
@@ -92,7 +104,7 @@ Contoh:
 ```
 
 ```md
-*Foto: Daniarsyah, 2026-12-22.*
+*Foto: Daniarsyah, 2026-12-22 (karya sendiri).*
 ```
 
 ### Batas penggunaan
@@ -100,8 +112,9 @@ Contoh:
 - Hanya gambar milik sendiri, berlisensi jelas, press kit resmi, atau kutipan screenshot pendek untuk ulasan edukatif.
 - Lisensi tidak jelas → **tautkan saja**, jangan disimpan di repo.
 - Jangan memakai foto orang sebagai "bukti" peristiwa yang berbeda.
-- Blur data pribadi (nama siswa, NIK, nilai, wajah anak) sebelum menyimpan screenshot.
+- Blur data pribadi (nama siswa, NIK, nilai, wajah anak) sebelum menyimpan screenshot/foto.
 - Jangan mengubah logo atau mengklaim karya orang lain sebagai milik sendiri.
+- Untuk foto CC BY-SA: berikan atribusi; perubahan hanya crop/resize sederhana dan dicatat bila dilakukan.
 
 ## 6. Aksesibilitas & perilaku
 

@@ -78,7 +78,7 @@ draft: false
 ## Refleksi
 ```
 
-### Artikel
+### Artikel (materi)
 ```md
 ## Tujuan belajar
 ## Konsep inti
@@ -88,15 +88,43 @@ draft: false
 ## Ringkasan
 ```
 
-Bagian opsional artikel: Prasyarat, Langkah praktik, Kesalahan umum, Perlu verifikasi.
+Bagian opsional artikel materi: Prasyarat, Langkah praktik, Kesalahan umum, Perlu verifikasi.
+
+### Artikel (tutorial langkah-demi-langkah)
+```md
+## Tujuan
+## Prasyarat
+## Alat & bahan
+## Estimasi waktu & tingkat kesulitan
+## Konsep singkat
+## Langkah-langkah
+### Langkah 1 — ...
+**Lakukan:** ...
+**Hasil yang diharapkan:** ...
+## Verifikasi hasil
+## Troubleshooting / kesalahan umum
+## Tantangan lanjutan
+## Ringkasan
+```
+
+Aturan tutorial:
+- Tetap koleksi `artikel` (frontmatter dasar sama). `format` opsional (`materi|tutorial`) boleh ditambah nanti bila schema situs mendukung.
+- Langkah bernomor, berurutan, atomik (1 aksi utama per langkah).
+- Tiap langkah penting punya **hasil yang diharapkan/checkpoint**.
+- Sertakan verifikasi akhir dan troubleshooting (gejala → penyebab → solusi).
+- Perintah/kode di blok kode; sebut versi alat bila relevan.
+- Untuk topik nyata: screenshot/foto real berlisensi/karya sendiri sebagai bukti langkah.
+
 Referensi **tidak ditulis di body** — dirender otomatis dari frontmatter `sumber` setelah isi artikel (heading `Referensi` untuk ID, `References` untuk EN).
 
 ## 4.1 Gambar & caption
 
 - `image` di frontmatter = gambar cover (opsional), path dari `public/`, mis. `/images/artikel/<slug>/cover.svg`.
 - Gambar di body: `![alt bermakna](/images/artikel/<slug>/<nama>.<ext>)` lalu baris caption miring.
-- Caption wajib untuk gambar non-orisinal: sumber, URL, tanggal akses, lisensi/izin.
-- Simpan gambar di `public/images/<koleksi>/<slug>/`; SVG untuk diagram, WebP/PNG untuk foto/screenshot.
+- **Artikel topik objek/proses/perangkat nyata**: wajib minimal 1 foto real berlisensi jelas/karya sendiri (selain SVG diagram) sebagai bukti/konteks empiris. Topik abstrak/tidak ada foto layak → `Perlu verifikasi: foto real belum ditambahkan` + alasan + konfirmasi pengguna sebelum publish.
+- Caption wajib untuk gambar non-orisinal: penulis/sumber, URL, lisensi/izin, tanggal akses (dan catatan crop/resize bila ada).
+- Simpan gambar di `public/images/<koleksi>/<slug>/`; SVG untuk diagram, WebP/JPG/PNG untuk foto/screenshot.
+- Nama deskriptif: `diagram-...svg`, `foto-<subjek>-<konteks>.jpg`/`.webp` (mis. `foto-cpu-intel-core-i7-2600k.jpg`).
 - Jangan hotlink; jangan simpan gambar yang lisensinya tidak jelas.
 - Detail format dan contoh: `references/gaya-visual.md` bagian 5.
 

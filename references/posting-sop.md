@@ -13,11 +13,12 @@
 4. **Salin template** dari `templates/`.
 5. **Tulis isi** dengan struktur yang disarankan (referensi artikel cukup di frontmatter `sumber`, jangan tulis `## Referensi` di body).
 6. **Pilih video (artikel)**: sematkan minimal 1 video YouTube yang relevan/kredibel (link biasa baris sendiri, embed otomatis `youtube-nocookie`) + catatan akses; jika tidak ada yang layak, beri `Perlu verifikasi: video belum ditambahkan` dan minta keputusan pengguna.
-7. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
-8. **Verifikasi** (lihat checklist).
-9. **Minta persetujuan** sebelum commit/push/deploy.
-10. **Push** ke branch utama → GitHub Actions deploy.
-11. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
+7. **Pilih foto real (artikel topik nyata)**: selain SVG diagram, sertakan minimal 1 foto real berlisensi jelas/karya sendiri yang relevan (bukti/konteks empiris). Simpan lokal, beri caption atribusi lengkap (penulis/sumber, URL, lisensi, tanggal akses). Jika tidak ada yang layak/aman atau topik murni abstrak, beri `Perlu verifikasi: foto real belum ditambahkan` + alasan dan minta keputusan pengguna sebelum publish.
+8. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
+9. **Verifikasi** (lihat checklist).
+10. **Minta persetujuan** sebelum commit/push/deploy.
+11. **Push** ke branch utama → GitHub Actions deploy.
+12. **Cek live** (ID dan EN) dan catat perbaikan bila perlu.
 
 Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari content collection saat build — **tidak perlu edit manual** saat ada posting baru.
 
@@ -42,6 +43,14 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 - [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
 - [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.
 
+### Tutorial (tambahan, bila format tutorial)
+- [ ] Ada Tujuan, Prasyarat, Alat & bahan, Estimasi waktu/tingkat.
+- [ ] Langkah berurutan dan bernomor; tiap langkah punya aksi jelas + hasil yang diharapkan/checkpoint.
+- [ ] Ada Verifikasi hasil (kriteria berhasil) dan Troubleshooting/kesalahan umum (gejala→penyebab→solusi).
+- [ ] Ada Tantangan lanjutan dan Ringkasan.
+- [ ] Perintah/kode/UI path akurat; versi alat/sumber relevan dicatat.
+- [ ] Langkah berisiko punya peringatan aman (backup/sandbox/lab/VM; jangan merusak data/sistem).
+
 ### Bilingual ID/EN
 - [ ] Versi EN ada di `content/en/...` dengan path & slug sama dan `lang: en`.
 - [ ] Judul, deskripsi, isi, tabel, caption, dan alt text gambar sudah diterjemahkan; kode/nama sumber tidak diubah.
@@ -52,12 +61,14 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 
 ### Gambar & media
 - [ ] Diagram memakai SVG orisinal bila memungkinkan.
-- [ ] Foto/screenshot berasal dari sumber berlisensi atau karya sendiri; disimpan lokal, bukan hotlink.
+- [ ] **Artikel topik objek/proses/perangkat nyata** punya minimal 1 foto real relevan (selain SVG) yang menambah bukti/konteks empiris.
+- [ ] Foto/screenshot berasal dari sumber berlisensi jelas atau karya sendiri; disimpan lokal, bukan hotlink.
 - [ ] Alt text bermakna (bukan sekadar "gambar").
-- [ ] Caption non-orisinal memuat sumber, URL, tanggal akses, dan lisensi.
-- [ ] File di `public/images/<koleksi>/<slug>/` dengan nama deskriptif.
-- [ ] Ukuran wajar (WebP/PNG, lebar <= ~1600px) dan tidak overflow.
+- [ ] Caption non-orisinal memuat penulis/sumber, URL, lisensi/izin, dan tanggal akses (serta catatan crop/resize bila ada).
+- [ ] File di `public/images/<koleksi>/<slug>/` dengan nama deskriptif (mis. `foto-ram-so-dimm-ddr4.jpg`).
+- [ ] Ukuran wajar (WebP/JPG/PNG, lebar <= ~1600px) dan tidak overflow.
 - [ ] Tidak ada data pribadi, wajah tanpa izin, atau dokumen rahasia.
+- [ ] Jika topik abstrak/tidak ada foto layak: ada label `Perlu verifikasi: foto real belum ditambahkan` + alasan, dan sudah dikonfirmasi ke pengguna sebelum publish.
 
 ### Video (artikel, wajib dicari)
 - [ ] Minimal 1 video YouTube relevan/kredibel tersemat (link YouTube baris sendiri; bukan iframe manual).

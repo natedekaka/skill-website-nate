@@ -1,5 +1,24 @@
 # Changelog — skill-website-nate
 
+## 0.12.0 — 2026-12-27
+
+- **Fitur artikel tutorial (opsi A)**: dukungan artikel tutorial langkah-demi-langkah yang lengkap, teratur, sistematis (tetap koleksi `artikel`, tanpa ubah schema situs).
+- Tambah `templates/tutorial-template.md` (tujuan, prasyarat, alat/bahan, estimasi, konsep singkat, langkah bernomor dengan hasil yang diharapkan, verifikasi, troubleshooting, tantangan lanjutan, ringkasan).
+- `SKILL.md`: cakupan + workflow + definisi selesai diperbarui untuk format tutorial.
+- `references/konten-model.md`: struktur isi tutorial + aturan tutorial.
+- `references/posting-sop.md`: checklist tutorial.
+- `references/prompts-posting.md`: prompt tutorial + one-liner tutorial (penomoran section disesuaikan).
+- `references/gaya-visual.md`: pola visual tutorial (callout prasyarat/hasil yang diharapkan/perhatian, langkah bernomor, screenshot bukti).
+- `README.md`: daftar template/cakupan diperbarui.
+
+## 0.11.0 — 2026-12-27
+
+- **Aturan baru (foto real empiris)**: untuk artikel topik objek/proses/perangkat nyata, wajib sertakan minimal 1 foto real berlisensi jelas/karya sendiri **selain** SVG diagram; foto harus menambah bukti/konteks (bukan dekorasi). Pengecualian: topik abstrak/tidak ada foto layak → `Perlu verifikasi: foto real belum ditambahkan` + alasan + konfirmasi pengguna sebelum publish.
+- `SKILL.md`: aturan 9 diperluas (SVG + foto real + lisensi/atribusi/privasi + pengecualian), workflow/desain selesai diperbarui.
+- `references/gaya-visual.md`: prinsip “diagram menjelaskan, foto membuktikan”, kriteria foto real, format caption atribusi standar, batas CC BY-SA/privasi.
+- `references/posting-sop.md`: langkah “pilih foto real” dan checklist foto real.
+- `references/konten-model.md`, `references/prompts-posting.md`, `templates/artikel-template.md`: konvensi nama file foto, contoh caption, dan prompt/template diperbarui.
+
 ## 0.10.0 — 2026-12-25
 
 - Tambah aturan **`publishedAt` unik** bila beberapa posting berbagi `date` sama + `npm run check:order` (dipanggil di `npm run build`) di `SKILL.md`, `references/konten-model.md`, `references/posting-sop.md`, `references/prompts-posting.md`, `references/arsitektur.md`, dan kedua template.

@@ -32,15 +32,16 @@ tentang berpikir komputasional untuk website Nate"*.
 | `references/konten-model.md` | Skema frontmatter kegiatan & artikel (ID/EN) + contoh |
 | `references/gaya-visual.md` | Nada visual modern-terang-akademik, token warna, komponen, 8 tema, responsif |
 | `references/posting-sop.md` | Alur cepat, checklist pra-publish, aturan sumber, git & rollback |
-| `references/prompts-posting.md` | Prompt siap pakai per menu: Kelas X/XI/XII, AI SMA, AI Umum, topik lain, kegiatan, terjemahan EN, revisi |
-| `templates/artikel-template.md` | Kerangka satu artikel pembelajaran |
+| `references/prompts-posting.md` | Prompt siap pakai per menu: Kelas X/XI/XII, AI SMA, AI Umum, topik lain, tutorial, kegiatan, terjemahan EN, revisi |
+| `templates/artikel-template.md` | Kerangka satu artikel pembelajaran (materi) |
+| `templates/tutorial-template.md` | Kerangka satu artikel tutorial langkah-demi-langkah |
 | `templates/kegiatan-template.md` | Kerangka satu posting kegiatan |
 | `CHANGELOG.md` | Riwayat versi skill |
 
 ## Cakupan proyek yang diatur
 
 - **Konten**: kegiatan mengajar/sekolah + catatan personal; artikel Informatika
-  SMA Kelas X, XI, XII; dan AI (SMA + Umum).
+  SMA Kelas X, XI, XII; AI (SMA + Umum); serta tutorial langkah-demi-langkah yang sistematis.
 - **Situs**: Astro 7 + Tailwind CSS v4 (SSG), Markdown di Git, deploy GitHub
   Actions → GitHub Pages.
 - **UI**: dwibahasa Indonesia/Inggris (`/en/...`, toggle `ID | EN`), pencarian
