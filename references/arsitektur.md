@@ -45,6 +45,7 @@ natedekaka.github.io/
 │   ├── layouts/
 │   ├── pages/
 │   │   ├── index.astro
+│   │   ├── mulai.astro
 │   │   ├── tentang.astro
 │   │   ├── cari.astro
 │   │   ├── kegiatan/index.astro
@@ -76,16 +77,17 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 
 ## 3. Rute & perilaku
 
-- `/` Beranda: profil singkat Nate, pintasan Kelas X/XI/XII, pintasan topik AI, daftar posting terbaru.
-- `/tentang/`: bio profesional utama; personal singkat opsional.
+- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan), daftar posting terbaru.
+- `/mulai/`: panduan belajar kurasi (jalur Kelas X/XI/XII, AI aman, praktik cepat, untuk guru) dengan tautan ke materi yang sudah ada.
+- `/tentang/`: bio profesional utama + alasan/prinsip/isi situs; personal singkat opsional.
 - `/kegiatan/`: daftar semua kegiatan, terbaru dulu.
-- `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman).
+- `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman) + pintasan filter cepat (kelas/AI/tutorial/topik).
 - `/daftar-isi/`: daftar isi artikel kompak per Kelas → Elemen (dibangkitkan otomatis dari content collection).
-- `/kelas/x|xi|xii|umum/`: filter `kelas`.
+- `/kelas/x|xi|xii|umum/`: filter `kelas` + ringkasan jumlah artikel/tutorial/elemen.
 - `/topik/`: indeks semua topik.
 - `/topik/ai/`: filter topik/tag `ai`.
 - `/topik/<topik>/`: filter topik lain.
-- `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags); `/en/cari/` memakai `search-en.json.ts`.
+- `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags) dengan highlight, konteks heading, dan query URL `?q=`; `/en/cari/` memakai `search-en.json.ts`.
 - Semua rute punya pasangan `/en/...` (bahasa Inggris).
 - Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3), tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait.
 - `/rss.xml`: feed posting terbaru.
@@ -117,8 +119,8 @@ Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub
 - Open Graph/Twitter card dasar.
 - Canonical URL.
 - Sitemap.
-- `lang="id"`.
-- Gambar OG default; artikel boleh punya `image`.
+- `lang="id"` / `lang="en"`.
+- Gambar OG: cover raster artikel dipakai bila ada; cover SVG/tanpa image memakai fallback OG raster kontekstual (default/kelas X/XI/XII/Umum/AI) agar preview sosial konsisten.
 
 ## 7. Deployment
 

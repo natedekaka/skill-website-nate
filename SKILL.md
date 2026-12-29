@@ -62,14 +62,15 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 
 ## Struktur halaman
 
-- `/` Beranda: hero singkat, pintasan Kelas X/XI/XII & topik AI, posting terbaru (kegiatan + artikel).
-- `/tentang/` Profil Daniarsyah (Nate), fokus profesional; personal singkat opsional.
+- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan), posting terbaru (kegiatan + artikel).
+- `/mulai/` Panduan "Mulai di Sini" (jalur belajar kurasi: Kelas X/XI/XII, AI, praktik cepat, untuk guru).
+- `/tentang/` Profil Daniarsyah (Nate): alasan situs, prinsip penulisan, isi situs, catatan sumber; fokus profesional (personal singkat opsional).
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
-- `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.); detail `/artikel/YYYY/MM/<slug>/`.
+- `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.) dengan pintasan filter cepat; detail `/artikel/YYYY/MM/<slug>/`.
 - `/daftar-isi/` daftar isi artikel kompak, dikelompokkan per Kelas → Elemen; **dibangkitkan otomatis dari content collection** (setiap posting baru ikut muncul saat build, tanpa edit manual).
-- `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/`, `/kelas/umum/` arsip per kelas.
+- `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/`, `/kelas/umum/` arsip per kelas + ringkasan jumlah per elemen kurikulum.
 - `/topik/` indeks semua topik; `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
-- `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags); `/en/cari/` versi Inggris.
+- `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags) dengan highlight + konteks heading + query `?q=`; `/en/cari/` versi Inggris.
 - Navigasi header: menu `Kelas` memakai submenu (X/XI/XII/Umum) agar header tetap lega.
 - Semua halaman di atas tersedia dalam versi Inggris di `/en/...`.
 - `/rss.xml`, sitemap, 404.

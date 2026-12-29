@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.14.0 — 2026-12-30
+
+- Tambah halaman `/mulai/` (Start Here, ID/EN) sebagai panduan belajar kurasi; tautan dari beranda/footer/Tentang.
+- Perkuat halaman Tentang: blok alasan situs, prinsip penulisan, dan isi/pembeda situs.
+- Rute/UX diperbarui di referensi: filter cepat artikel, ringkasan elemen halaman kelas, pencarian `?q=` + highlight + konteks heading, OG fallback raster kontekstual per kelas/AI.
+
 ## 0.13.0 — 2026-12-29
 
 - Struktur halaman diperbarui: tambah arsip `/kelas/umum/` dan indeks `/topik/` (plus pasangan `/en/...`); submenu Kelas mencakup Umum.
