@@ -67,10 +67,10 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
 - `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.); detail `/artikel/YYYY/MM/<slug>/`.
 - `/daftar-isi/` daftar isi artikel kompak, dikelompokkan per Kelas → Elemen; **dibangkitkan otomatis dari content collection** (setiap posting baru ikut muncul saat build, tanpa edit manual).
-- `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/` arsip per kelas.
-- `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
+- `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/`, `/kelas/umum/` arsip per kelas.
+- `/topik/` indeks semua topik; `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
 - `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags); `/en/cari/` versi Inggris.
-- Navigasi header: menu `Kelas` memakai submenu (X/XI/XII) agar header tetap lega.
+- Navigasi header: menu `Kelas` memakai submenu (X/XI/XII/Umum) agar header tetap lega.
 - Semua halaman di atas tersedia dalam versi Inggris di `/en/...`.
 - `/rss.xml`, sitemap, 404.
 

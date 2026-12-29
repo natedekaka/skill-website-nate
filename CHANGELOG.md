@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.13.0 — 2026-12-29
+
+- Struktur halaman diperbarui: tambah arsip `/kelas/umum/` dan indeks `/topik/` (plus pasangan `/en/...`); submenu Kelas mencakup Umum.
+- `references/arsitektur.md`: rute/struktur selaras (kelas umum, topik index, daftar-isi, paginasi artikel) dan catatan detail artikel (TOC, tag, prev/next, terkait).
+- `references/gaya-visual.md`: kartu posting mencatat badge `Tutorial`; TOC/detail artikel mencatat navigasi sebelumnya/berikutnya dan artikel terkait.
+
 ## 0.12.0 — 2026-12-27
 
 - **Fitur artikel tutorial (opsi A)**: dukungan artikel tutorial langkah-demi-langkah yang lengkap, teratur, sistematis (tetap koleksi `artikel`, tanpa ubah schema situs).

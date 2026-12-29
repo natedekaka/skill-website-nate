@@ -41,7 +41,7 @@ Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.c
 - **Header HP (≤640px)**: **satu baris** — brand di kiri; di kanan hanya dua tombol bulat 40px: Cari ikon-saja (`aria-label` Cari/Search) dan hamburger. `.nav-right` `flex: 0 0 auto; flex-basis: auto; flex-direction: row-reverse; align-items: center; gap: 0.5rem`; `.nav` `flex-wrap: nowrap; align-items: center; padding: 0.55rem 0` (saat scrolled `0.4rem 0`). `.nav-tools` dibuat transparan tanpa border/padding di HP; `.nav-tools-sep`, `.nav-tools .lang-switch`, dan `.nav-tools .theme-picker` disembunyikan (`display: none`) — toggle bahasa ID/EN dan pemilih tema pindah ke drawer. Tinggi header ±58px. Desktop/tablet (>640px) tidak berubah (search + ID/EN + tema tetap di header).
 - **Hamburger drawer (mobile ≤640px)**: tombol hamburger bulat di ujung kanan header HP; klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpotong header). Drawer berisi semua link navigasi + section **Pengaturan** di bawah (toggle bahasa ID/EN dan pemilih tema), dipisah garis. Drawer punya `padding-top: 3.25rem` dan tombol tutup bulat 40px agar tidak menimpa link pertama. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
 - **Hero beranda**: nama situs + tagline + 2 CTA (Baca Artikel, Lihat Kegiatan).
-- **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik.
+- **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik; artikel tutorial menampilkan badge `Tutorial`.
 - **Badge kelas**:
   - X: hijau lembut
   - XI: biru lembut
@@ -51,7 +51,7 @@ Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.c
 - **Callout**: Tujuan belajar, Catatan penting, Perlu verifikasi, Latihan.
 - **Tutorial**: gunakan callout/label jelas untuk Prasyarat, Alat & bahan, Hasil yang diharapkan, Perhatian/keamanan; langkah bernomor (`### Langkah N — ...`), blok kode untuk perintah, screenshot/foto bukti langkah dengan caption atribusi.
 - **Blok kode**: kontras baik, tombol salin (opsional).
-- **TOC**: untuk artikel panjang.
+- **TOC**: untuk artikel panjang (h2/h3, `<details open>`). Halaman detail artikel juga menampilkan tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait (maks. 3).
 - **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 
 ## 5. Gambar & media

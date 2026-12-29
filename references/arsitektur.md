@@ -49,11 +49,14 @@ natedekaka.github.io/
 │   │   ├── cari.astro
 │   │   ├── kegiatan/index.astro
 │   │   ├── kegiatan/[...slug].astro
-│   │   ├── artikel/index.astro
+│   │   ├── artikel/[...page].astro
 │   │   ├── artikel/[...slug].astro
+│   │   ├── daftar-isi.astro
 │   │   ├── kelas/x.astro
 │   │   ├── kelas/xi.astro
 │   │   ├── kelas/xii.astro
+│   │   ├── kelas/umum.astro
+│   │   ├── topik/index.astro
 │   │   ├── topik/[topik].astro
 │   │   ├── rss.xml.ts
 │   │   ├── search-id.json.ts
@@ -76,13 +79,15 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 - `/` Beranda: profil singkat Nate, pintasan Kelas X/XI/XII, pintasan topik AI, daftar posting terbaru.
 - `/tentang/`: bio profesional utama; personal singkat opsional.
 - `/kegiatan/`: daftar semua kegiatan, terbaru dulu.
-- `/artikel/`: daftar semua artikel, terbaru dulu.
-- `/kelas/x|xi|xii/`: filter `kelas`.
+- `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman).
+- `/daftar-isi/`: daftar isi artikel kompak per Kelas → Elemen (dibangkitkan otomatis dari content collection).
+- `/kelas/x|xi|xii|umum/`: filter `kelas`.
+- `/topik/`: indeks semua topik.
 - `/topik/ai/`: filter topik/tag `ai`.
 - `/topik/<topik>/`: filter topik lain.
 - `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags); `/en/cari/` memakai `search-en.json.ts`.
 - Semua rute punya pasangan `/en/...` (bahasa Inggris).
-- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`).
+- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3), tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait.
 - `/rss.xml`: feed posting terbaru.
 - 404: ramah, ada tautan balik ke beranda.
 
@@ -97,8 +102,8 @@ Empat koleksi: `kegiatan`, `artikel`, `kegiatanEn`, `artikelEn` (didefinisikan d
 
 ## 5. Navigasi
 
-Header: Beranda, Artikel, Kelas (X/XI/XII), AI, Kegiatan, Tentang.
-Footer: nama situs, deskripsi singkat, RSS, GitHub, hak cipta.
+Header: Beranda, Artikel, Kelas (X/XI/XII/Umum), AI, Kegiatan, Tentang.
+Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub, hak cipta.
 
 - **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
 - **Header HP single-row**: pada ≤640px, `.nav` menjadi satu baris (`flex-wrap: nowrap; align-items: center; padding: 0.55rem 0`), brand di kiri, `.nav-right` `flex: 0 0 auto; flex-basis: auto; row-reverse` berisi `.nav-tools` (hanya Cari ikon-saja; lang-switch & theme-picker header disembunyikan) dan `.nav-toggle` bulat 40px di kanan. `.nav-right > nav` dan `.nav-links` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Desktop/tablet tidak berubah.
