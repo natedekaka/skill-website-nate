@@ -71,6 +71,13 @@ Prinsip: **diagram menjelaskan, foto membuktikan**. SVG menjelaskan konsep/alur;
 - Jangan **hotlink** ke situs lain. Unduh, simpan di `public/images/<koleksi>/<slug>/`, catat sumbernya.
 - Nama file deskriptif: `diagram-cpu-ram-ssd.svg`, `foto-ram-so-dimm-ddr4.jpg` (bukan `image1.png`).
 
+### Kualitas SVG (wajib sebelum commit)
+
+- **XML valid**: escape karakter khusus di teks/atribut (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`). `&` tanpa escape membuat browser menolak merender SVG (error XML; gambar/thumbnail tampak tidak muncul).
+- **Validasi cepat**: `python3 -c "import xml.etree.ElementTree as ET,glob; [ET.parse(p) for p in glob.glob('public/images/**/*.svg')]"` atau buka URL SVG langsung di browser (`/images/.../*.svg`) dan pastikan tidak ada error XML.
+- **Robust**: pakai font stack umum (`'Segoe UI',Inter,Arial,sans-serif`), pastikan `width/height/viewBox` ada, dan hindari fitur CSS yang rapuh pada konteks `<img>` (contoh: `marker-end` di class CSS — lebih aman sebagai atribut pada elemen `<path>`).
+- **Cek tampil nyata**: jangan hanya cek file ada/HTTP 200; buka halaman artikel/listing dan pastikan gambar/thumbnail benar-benar tampil.
+
 ### Ukuran & performa
 
 - Raster: lebar maksimal ~1600px, WebP kualitas ~80, ukuran file wajar (target < 300 KB per gambar).

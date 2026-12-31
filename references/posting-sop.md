@@ -61,6 +61,7 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 
 ### Gambar & media
 - [ ] Diagram memakai SVG orisinal bila memungkinkan.
+- [ ] **SVG valid XML**: `&` di-escape (`&amp;`), tidak ada error saat dibuka langsung di browser; validasi cepat: `python3 -c "import xml.etree.ElementTree as ET,glob; [ET.parse(p) for p in glob.glob('public/images/**/*.svg')]"`.
 - [ ] **Artikel topik objek/proses/perangkat nyata** punya minimal 1 foto real relevan (selain SVG) yang menambah bukti/konteks empiris.
 - [ ] Foto/screenshot berasal dari sumber berlisensi jelas atau karya sendiri; disimpan lokal, bukan hotlink.
 - [ ] Alt text bermakna (bukan sekadar "gambar").
@@ -68,6 +69,7 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 - [ ] File di `public/images/<koleksi>/<slug>/` dengan nama deskriptif (mis. `foto-ram-so-dimm-ddr4.jpg`).
 - [ ] Ukuran wajar (WebP/JPG/PNG, lebar <= ~1600px) dan tidak overflow.
 - [ ] Tidak ada data pribadi, wajah tanpa izin, atau dokumen rahasia.
+- [ ] Gambar/thumbnail benar-benar tampil di halaman artikel/listing (bukan hanya file ada/HTTP 200).
 - [ ] Jika topik abstrak/tidak ada foto layak: ada label `Perlu verifikasi: foto real belum ditambahkan` + alasan, dan sudah dikonfirmasi ke pengguna sebelum publish.
 
 ### Video (artikel, wajib dicari)
