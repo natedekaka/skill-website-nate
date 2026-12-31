@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.16.0 — 2026-12-31
+
+- Arah visual Varian A dikunci: default **Indigo akademik** (CTA/link/fokus) + teal sebagai pendukung identitas AI/info.
+- `references/gaya-visual.md`: token Terang/Gelap spesifik, peran warna, aturan kontras (Gelap/Kuning), arah favicon/brand mark “N + node”, dan ikon kategori SVG.
+- `SKILL.md`: ringkasan gaya visual diselaraskan (palet, logo/ikon, audit kontras).
+
 ## 0.15.0 — 2026-12-31
 
 - Beranda: tambah pola section **Jalur Belajar / Learning Path** ringkas (tautan ke `/mulai/`, tidak duplikatif) di struktur halaman.

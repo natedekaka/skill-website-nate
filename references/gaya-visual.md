@@ -10,23 +10,51 @@ Nada: **modern, terang, akademik**. Tujuan: nyaman dibaca siswa/guru, terlihat r
 - Mobile-first; desktop tetap lega.
 - Aksesibel: kontras cukup, fokus keyboard terlihat, target sentuh cukup besar.
 
-## 2. Token warna (rekomendasi)
+## 2. Token warna (Varian A — Indigo akademik + Teal pendukung)
+
+Peran warna:
+- **Indigo** = brand/CTA/link/fokus utama (tepercaya, pendidikan).
+- **Teal** = pendukung identitas AI/info (badge/ikon/highlight), bukan CTA utama.
+- Badge kelas mempertahankan makna warna stabil.
+
+Token utama (default `terang` / Indigo Akademik):
 
 ```css
-:root {
-  --color-bg: #f8fafc;          /* slate-50 */
+:root,
+[data-theme="terang"] {
+  --color-bg: #f7f8fc;
   --color-surface: #ffffff;
-  --color-surface-alt: #f1f5f9; /* slate-100 */
-  --color-text: #0f172a;        /* slate-900 */
-  --color-text-muted: #475569;  /* slate-600 */
-  --color-border: #e2e8f0;      /* slate-200 */
-  --color-accent: #0f766e;      /* teal-700, akademik/tenang */
-  --color-accent-soft: #ccfbf1; /* teal-100 */
-  --color-focus: #0ea5a4;
+  --color-surface-alt: #eef2f8;
+  --color-text: #111827;
+  --color-text-muted: #4b5568;
+  --color-border: #dbe3ee;
+  --color-accent: #3730a3;       /* indigo utama */
+  --color-accent-strong: #312e81;
+  --color-accent-soft: #e0e7ff;
+  --color-focus: #4f46e5;
+  --color-hero-glow: rgba(55, 48, 163, 0.10);
 }
 ```
 
-Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.css`); default terang.
+Token `gelap` (wajib audit kontras):
+
+```css
+[data-theme="gelap"] {
+  --color-bg: #0b1220;
+  --color-surface: #121a2b;
+  --color-surface-alt: #182235;
+  --color-text: #edf2fb;
+  --color-text-muted: #b3c0d6;
+  --color-border: #2a3852;
+  --color-accent: #818cf8;
+  --color-accent-strong: #a5b4fc;
+  --color-accent-soft: #1e2342;
+  --color-focus: #a5b4fc;
+  --color-hero-glow: rgba(129, 140, 248, 0.14);
+}
+```
+
+Tema lain (Kertas/Laut/Hutan/Ungu/Pink/Kuning) tetap identitasnya, tetapi harus memakai peran token yang sama dan lolos cek kontras (kuning/amber wajib diaudit). Sumber kebenaran: `src/styles/tokens.css`.
 
 ## 3. Tipografi
 
@@ -57,7 +85,15 @@ Mode gelap tersedia lewat tema **Gelap** (override token di `src/styles/tokens.c
 - **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 - **Filter/listing**: chip filter dan pager harus nyaman disentuh (tinggi target ~40px, gap cukup). Listing artikel pakai grid responsif 2–3 kolom + paginasi; jangan infinite scroll. Back-to-top tetap di footer (hindari floating button yang menutupi konten).
 
-## 5. Gambar & media
+## 5. Logo, favicon, dan ikon
+
+- **Logo/favikon**: orisinal, sederhana, terbaca di 16–32px. Arah Varian A: konsep “N + node” (huruf N geometris + aksen node kecil).
+- **Warna logo**: bg indigo `#3730a3`, mark putih, aksen node teal `#5EEAD4` (atau indigo muda) — konsisten dengan token.
+- **Aset**: `public/favicon.svg` (utama) + `public/favicon.png` (fallback) + `public/brand/logo-nate.png` (mask brand mark header). Sinkronkan saat desain berubah.
+- **Ikon kategori**: SVG orisinal, gaya konsisten (stroke/outline seragam), `currentColor`, 24x24. Kategori: Kelas X/XI/XII, AI, Tutorial, Kegiatan.
+- Jangan meniru identitas brand lain; jangan pakai ilustrasi dekoratif berat.
+
+## 6. Gambar & media
 
 Prinsip: **diagram menjelaskan, foto membuktikan**. SVG menjelaskan konsep/alur; foto real menunjukkan objek/proses nyata agar artikel lebih empiris.
 
@@ -126,7 +162,7 @@ Contoh:
 - Jangan mengubah logo atau mengklaim karya orang lain sebagai milik sendiri.
 - Untuk foto CC BY-SA: berikan atribusi; perubahan hanya crop/resize sederhana dan dicatat bila dilakukan.
 
-## 6. Aksesibilitas & perilaku
+## 7. Aksesibilitas & perilaku
 
 - Kontras teks memenuhi praktik WCAG yang baik.
 - Fokus keyboard jelas (`:focus-visible`).
@@ -134,7 +170,7 @@ Contoh:
 - Hormati `prefers-reduced-motion`.
 - Link eksternal jelas; sumber terbuka normal (bukan tab baru paksa kecuali perlu).
 
-## 7. Hal yang dihindari
+## 8. Hal yang dihindari
 
 - Warna neon/kontras berlebihan.
 - Terlalu banyak font/warna.
@@ -142,21 +178,21 @@ Contoh:
 - Meniru identitas visual omarchy/brand lain.
 - Menampilkan data pribadi sensitif di halaman publik.
 
-## 8. Sistem Tema (Terintegrasi)
+## 9. Sistem Tema (Terintegrasi)
 
 Situs mendukung **8 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
-1. **Terang** (Default, slate/teal bersih)
+1. **Terang** (Default, indigo akademik)
 2. **Kertas** (Warm paper, aksen amber)
 3. **Laut** (Soft blue, aksen blue)
 4. **Hutan** (Soft green, aksen green)
 5. **Ungu** (Aksen ungu)
 6. **Pink** (Aksen pink)
-7. **Kuning** (Aksen kuning)
-8. **Gelap** (Dark slate, aksen teal)
+7. **Kuning** (Aksen kuning/amber, wajib kontras aman)
+8. **Gelap** (Dark slate, aksen indigo terang)
 
 Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 
-## 9. Responsivitas HP & Tablet
+## 10. Responsivitas HP & Tablet
 
 - **Mobile-first & Fluid**: Ukuran font memakai `clamp()`, kontainer fleksibel, padding menyesuaikan layar kecil.
 - **Header & Navigasi**: Di HP (≤640px) header **1 baris** (±58px): brand di kiri; kanan hanya Cari ikon-saja (`aria-label`) dan hamburger, keduanya tombol bulat 40px. Hamburger membuka drawer slide-in dari kanan berisi link navigasi + section **Pengaturan** (Bahasa ID/EN & Tema) di bawah; on top, tutup via X bulat / klik di luar / ESC. Tinggi header dihemat lewat padding rapat dan kontrol ringkas.

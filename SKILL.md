@@ -93,12 +93,13 @@ Ringkas:
 ## Gaya visual
 
 Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visual.md`.
-- Latar off-white/putih, teks slate gelap, aksen biru/teal akademik.
-- Badge warna lembut per kelas (X/XI/XII/Umum/AI).
+- Latar off-white/putih, teks slate gelap. Aksen utama **indigo akademik** (CTA/link/fokus) + teal sebagai pendukung identitas AI/info (jangan dua warna berebut CTA).
+- Badge warna lembut per kelas (X/XI/XII/Umum/AI); makna warna kelas tetap stabil.
 - Sans modern untuk UI/isi; monospace untuk kode.
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
-- **Tema**: sediakan pemilih tema berbasis token CSS (minimal terang + gelap; standar proyek Nate: **8 tema** — Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`.
+- **Tema**: sediakan pemilih tema berbasis token CSS (standar proyek Nate: **8 tema** — Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`. Default Terang = Indigo Akademik; Gelap wajib lolos audit kontras.
 - **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow. Chip filter/pager/link kartu harus mudah disentuh (target nyaman ~40px); pertahankan paginasi (bukan infinite scroll); tombol "Kembali ke atas" tetap di footer (jangan tambah floating button yang menutupi konten).
+- **Logo/ikon**: favicon/brand mark sederhana, terbaca di 16–32px, orisinal (konsep “N + node”). Ikon kategori SVG orisinal, gaya konsisten, pakai `currentColor`.
 - **Gambar**: SVG orisinal untuk diagram; untuk artikel topik nyata wajib tambah ≥1 foto real berlisensi/karya sendiri (empiris) + caption kredit; lisensi tidak jelas jangan disimpan (detail: `references/gaya-visual.md`).
 
 ## Workflow desain → posting
