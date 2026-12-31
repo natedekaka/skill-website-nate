@@ -1,5 +1,9 @@
 # Changelog — skill-website-nate
 
+## 0.19.0 — 2026-12-31
+
+- Hapus tema **Kuning** (terlalu mirip dengan Kertas); tema standar menjadi 7: Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap.
+
 ## 0.18.0 — 2026-12-31
 
 - Roadmap `/mulai/`: boleh checklist progres lokal (localStorage) tanpa backend.

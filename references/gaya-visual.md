@@ -54,7 +54,7 @@ Token `gelap` (wajib audit kontras):
 }
 ```
 
-Tema lain (Kertas/Laut/Hutan/Ungu/Pink/Kuning) tetap identitasnya, tetapi harus memakai peran token yang sama dan lolos cek kontras (kuning/amber wajib diaudit). Sumber kebenaran: `src/styles/tokens.css`.
+Tema lain (Kertas/Laut/Hutan/Ungu/Pink) tetap identitasnya, tetapi harus memakai peran token yang sama dan lolos cek kontras. Sumber kebenaran: `src/styles/tokens.css`.
 
 ## 3. Tipografi
 
@@ -182,15 +182,14 @@ Contoh:
 
 ## 9. Sistem Tema (Terintegrasi)
 
-Situs mendukung **8 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
+Situs mendukung **7 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
 1. **Terang** (Default, indigo akademik)
 2. **Kertas** (Warm paper, aksen amber)
 3. **Laut** (Soft blue, aksen blue)
 4. **Hutan** (Soft green, aksen green)
 5. **Ungu** (Aksen ungu)
 6. **Pink** (Aksen pink)
-7. **Kuning** (Aksen kuning/amber, wajib kontras aman)
-8. **Gelap** (Dark slate, aksen indigo terang)
+7. **Gelap** (Dark slate, aksen indigo terang)
 
 Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 

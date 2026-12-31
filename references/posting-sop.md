@@ -91,7 +91,7 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 - [ ] Drawer HP memuat link navigasi + section Pengaturan (Bahasa ID/EN & Tema); ganti tema dari drawer menyinkronkan select header; shortcut `T` tetap satu siklus; tombol tutup tidak menimpa link.
 - [ ] Footer: kolom Halaman 2×2 (1 kolom di HP), pill RSS/GitHub, CTA Cari Artikel, bottom bar copyright + Kembali ke atas (`#top`) berfungsi.
 - [ ] Gambar/tabel/kode tidak overflow di layar kecil.
-- [ ] Semua 8 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
+- [ ] Semua 7 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap) tetap terbaca (kontras cukup) dan pilihan tersimpan setelah refresh (`localStorage` key `site-theme`).
 - [ ] Shortcut `T` tidak mengganggu saat mengetik di input/textarea.
 
 ## C. Aturan sumber

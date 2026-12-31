@@ -46,7 +46,7 @@ tentang berpikir komputasional untuk website Nate"*.
   Actions → GitHub Pages.
 - **UI**: dwibahasa Indonesia/Inggris (`/en/...`, toggle `ID | EN`), pencarian
   client-side `/cari/` & `/en/cari/`, 8 tema (Terang, Kertas, Laut, Hutan,
-  Ungu, Pink, Kuning, Gelap; shortcut `T`), responsif HP/tablet.
+  Ungu, Pink, Gelap; shortcut `T`), responsif HP/tablet.
 - **Sumber**: prioritas resmi Kemendikdasmen/Kemendikbudristek; sumber luar
   kredibel wajib atribusi; topik AI cepat berubah wajib tanggal akses/versi.
 

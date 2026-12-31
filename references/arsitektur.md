@@ -140,5 +140,5 @@ Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub
 
 ## 9. Fitur Tema & Responsif (Standar Baru)
 
-- **Sistem Tema**: 8 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) dengan token CSS (`--color-*` di `src/styles/tokens.css`), tersimpan di `localStorage` (`site-theme`), pemilih dropdown di header (desktop) / drawer bagian Pengaturan (HP), tombol siklus `T`, dan script anti-flash di `<head>`.
+- **Sistem Tema**: 7 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap) dengan token CSS (`--color-*` di `src/styles/tokens.css`), tersimpan di `localStorage` (`site-theme`), pemilih dropdown di header (desktop) / drawer bagian Pengaturan (HP), tombol siklus `T`, dan script anti-flash di `<head>`.
 - **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 1 baris (brand + Cari & hamburger bulat; ID/EN & tema di drawer bagian Pengaturan), footer responsif (3→2→2 kolom), serta elemen gambar/tabel/kode yang aman dan tidak overflow.
