@@ -121,6 +121,8 @@ Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub
 - Sitemap.
 - `lang="id"` / `lang="en"`.
 - Gambar OG: cover raster artikel dipakai bila ada; cover SVG/tanpa image memakai fallback OG raster kontekstual (default/kelas X/XI/XII/Umum/AI) agar preview sosial konsisten.
+- JSON-LD Schema.org (data nyata saja): `WebSite` (+ `SearchAction` ke `/cari/?q=`) di layout, `BreadcrumbList` untuk halaman bertingkat, `BlogPosting`/`Article` untuk detail artikel/kegiatan. Jangan mengarang author/dateModified/rating.
+- Tombol share di halaman detail harus statis (copy link + intent URL WhatsApp/Telegram/X) tanpa SDK/tracker pihak ketiga.
 
 ## 7. Deployment
 
@@ -131,7 +133,9 @@ Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub
 ## 8. Batas
 
 - Tidak ada: login, database, komentar server, form backend, dashboard admin.
-- Fitur interaktif dibatasi pada kebutuhan UX statis (tema/nav/TOC/pencarian client-side opsional).
+- Fitur interaktif dibatasi pada kebutuhan UX statis (tema/nav/TOC/pencarian client-side/JSON-LD statis/share link/copy-link lokal).
+- Komentar pihak ketiga (Giscus/Utterances) bukan default; butuh keputusan eksplisit (privasi, moderasi, script eksternal, ketergantungan akun GitHub).
+- Newsletter/subscribe hanya link/kanal eksternal sederhana; tanpa form backend sendiri.
 - Bila butuh fitur dinamis, pindah/pecah ke proyek Laravel (`laravel-webapp`).
 
 ## 9. Fitur Tema & Responsif (Standar Baru)

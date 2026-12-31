@@ -84,6 +84,7 @@ Tema lain (Kertas/Laut/Hutan/Ungu/Pink/Kuning) tetap identitasnya, tetapi harus 
 - **TOC**: untuk artikel panjang (h2/h3, `<details open>`). Halaman detail artikel juga menampilkan tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait (maks. 3).
 - **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 - **Filter/listing**: chip filter dan pager harus nyaman disentuh (tinggi target ~40px, gap cukup). Listing artikel pakai grid responsif 2–3 kolom + paginasi; jangan infinite scroll. Back-to-top tetap di footer (hindari floating button yang menutupi konten).
+- **Share/detail**: halaman detail artikel/kegiatan boleh punya tombol share statis (Salin tautan, WhatsApp, Telegram, X) tanpa SDK/tracker pihak ketiga. Tombol harus jelas, bisa keyboard, target sentuh nyaman, dan menggunakan URL kanonik saat ini.
 
 ## 5. Logo, favicon, dan ikon
 

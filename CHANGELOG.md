@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.17.0 — 2026-12-31
+
+- SEO: kunci penggunaan JSON-LD Schema.org (`WebSite` + `SearchAction`, `BreadcrumbList`, `BlogPosting`/`Article`) berbasis data nyata.
+- Share: tombol share statis saja (copy link/intent URL), tanpa SDK/tracker pihak ketiga.
+- Batas: newsletter hanya link eksternal; komentar pihak ketiga (Giscus/Utterances) bukan default dan butuh keputusan eksplisit.
+
 ## 0.16.0 — 2026-12-31
 
 - Arah visual Varian A dikunci: default **Indigo akademik** (CTA/link/fokus) + teal sebagai pendukung identitas AI/info.

@@ -56,7 +56,9 @@ tanpa menebak arsitektur, gaya, atau aturan sumber.
 - **Repo:** `natedekaka.github.io` (default, user site di root).
 - **Konten:** file Markdown dengan frontmatter.
 - **Interaktivitas:** minimal (toggle tema, navigasi mobile, TOC) sebagai island seperlunya.
-- **Fitur:** RSS, sitemap, arsip kelas/topik/tag, SEO meta/OG, gambar responsif.
+- **Fitur:** RSS, sitemap, arsip kelas/topik/tag, SEO meta/OG, gambar responsif, JSON-LD Schema.org (data nyata), tombol share statis.
+- **SEO terstruktur:** boleh tambah JSON-LD (`WebSite`, `BreadcrumbList`, `BlogPosting`/`Article`/`LearningResource` sesuai konteks) dengan field yang benar-benar ada; jangan mengarang metadata.
+- **Share/subscribe/komentar:** tombol share harus **statis** (intent URL/copy link) tanpa SDK/tracker pihak ketiga. Newsletter/subscribe hanya lewat link/kanal eksternal sederhana (tanpa backend sendiri) dan dengan catatan privasi. Komentar (mis. Giscus/Utterances) **bukan default**; hanya setelah keputusan eksplisit karena ada script eksternal/akun GitHub/moderasi/privasi.
 
 Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `make-website-git`.
 
