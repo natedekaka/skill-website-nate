@@ -12,7 +12,7 @@ sumber:
     url: "https://..."
     catatan: "akses YYYY-MM-DD; versi/fitur dapat berubah"
 image: "/images/artikel/<slug>/cover.svg" # opsional, hapus jika tidak ada
-draft: true
+draft: false
 ---
 
 ## Tujuan

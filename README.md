@@ -54,7 +54,7 @@ tentang berpikir komputasional untuk website Nate"*.
 
 ```text
 Dengan skill-website-nate: buat draft artikel Kelas XI tentang basis data,
-sumber resmi Kemendikdasmen, draft: true, build, jangan push.
+sumber resmi Kemendikdasmen, draft: false, build, jangan push.
 ```
 
 ```text

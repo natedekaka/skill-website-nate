@@ -6,7 +6,7 @@ description: "Ringkasan singkat kegiatan (1-2 kalimat)."
 jenis: "kegiatan" # kegiatan | mengajar | refleksi | dokumentasi | personal
 tags: ["kegiatan-guru"]
 image: "/images/kegiatan/<slug>/cover.webp" # opsional, path dari public/; hapus jika tidak ada
-draft: true
+draft: false
 ---
 
 ## Konteks

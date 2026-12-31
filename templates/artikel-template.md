@@ -15,7 +15,7 @@ sumber:
     url: "https://..."
     catatan: "akses 2026-12-20"
 image: "/images/artikel/<slug>/cover.svg" # opsional, hapus jika tidak ada
-draft: true
+draft: false
 ---
 
 ## Tujuan belajar
