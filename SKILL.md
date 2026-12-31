@@ -65,7 +65,7 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 
 ## Struktur halaman
 
-- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan), section **Jalur Belajar / Learning Path** ringkas (tautan ke `/mulai/`, tidak duplikatif), posting terbaru (kegiatan + artikel).
+- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), satu blok pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan, tidak diulang), ringkasan singkat situs, posting terbaru (artikel + kegiatan).
 - `/mulai/` Panduan "Mulai di Sini" / roadmap belajar (jalur kurasi: Kelas X/XI/XII, AI, praktik cepat, untuk guru). Boleh ada checklist progres lokal (localStorage) yang non-invasif; tanpa akun/backend.
 - `/tentang/` Profil Daniarsyah (Nate): alasan situs, prinsip penulisan, isi situs, catatan sumber; fokus profesional (personal singkat opsional).
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
@@ -100,8 +100,8 @@ Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visu
 - Badge warna lembut per kelas (X/XI/XII/Umum/AI); makna warna kelas tetap stabil.
 - Sans modern untuk UI/isi; monospace untuk kode.
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
-- **Tema**: sediakan pemilih tema berbasis token CSS (standar proyek Nate: **7 tema** — Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`. Default Terang = Indigo Akademik; Gelap wajib lolos audit kontras.
-- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow. Chip filter/pager/link kartu harus mudah disentuh (target nyaman ~40px); pertahankan paginasi (bukan infinite scroll); tombol "Kembali ke atas" tetap di footer (jangan tambah floating button yang menutupi konten).
+- **Tema**: sediakan pemilih tema berbasis token CSS (standar proyek Nate: **7 tema** — Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap) + opsi **Sistem** (ikut `prefers-color-scheme`) dengan penyimpanan `localStorage` dan shortcut `T`. Default awal: **Sistem**. Gelap wajib lolos audit kontras (termasuk teks di atas warna aksen/CTA).
+- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow. Tabel lebar harus punya indikator geser. Chip filter/pager/link kartu harus mudah disentuh (target nyaman ~40px); pertahankan paginasi (bukan infinite scroll); tombol "Kembali ke atas" tetap di footer (jangan tambah floating button yang menutupi konten).
 - **Logo/ikon**: favicon/brand mark sederhana, terbaca di 16–32px, orisinal (konsep “N + node”). Ikon kategori SVG orisinal, gaya konsisten, pakai `currentColor`.
 - **Gambar**: SVG orisinal untuk diagram; untuk artikel topik nyata wajib tambah ≥1 foto real berlisensi/karya sendiri (empiris) + caption kredit; lisensi tidak jelas jangan disimpan (detail: `references/gaya-visual.md`).
 

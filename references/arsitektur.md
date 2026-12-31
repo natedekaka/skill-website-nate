@@ -77,7 +77,7 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 
 ## 3. Rute & perilaku
 
-- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan), section "Jalur Belajar / Learning Path" ringkas (tautan ke `/mulai/`), daftar posting terbaru.
+- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", satu blok pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan, tidak diulang), ringkasan singkat situs, daftar posting terbaru.
 - `/mulai/`: roadmap/panduan belajar kurasi (jalur Kelas X/XI/XII, AI aman, praktik cepat, untuk guru) dengan tautan ke materi yang sudah ada. Boleh ada checklist progres lokal (localStorage) tanpa backend.
 - `/tentang/`: bio profesional utama + alasan/prinsip/isi situs; personal singkat opsional.
 - `/kegiatan/`: daftar semua kegiatan, terbaru dulu.
@@ -89,7 +89,7 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 - `/topik/<topik>/`: filter topik lain.
 - `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags) dengan highlight, konteks heading, dan query URL `?q=`; `/en/cari/` memakai `search-en.json.ts`. Header boleh menyediakan form search global `GET` ke `/cari/?q=` di desktop/tablet; HP (≤640px) tetap ikon Cari saja.
 - Semua rute punya pasangan `/en/...` (bahasa Inggris).
-- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3), tag, navigasi artikel sebelumnya/berikutnya, artikel terkait, dan tombol share statis. Halaman kegiatan menampilkan posting terkait sederhana. Berkas unduhan (opsional) ditautkan dari konten ke `public/files/<slug>/...`.
+- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3, default tertutup/mobile-first), tag, navigasi artikel sebelumnya/berikutnya, artikel terkait, dan tombol share statis. Halaman kegiatan menampilkan posting terkait sederhana. Berkas unduhan (opsional) ditautkan dari konten ke `public/files/<slug>/...`.
 - `/rss.xml`: feed posting terbaru.
 - 404: ramah, ada tautan balik ke beranda.
 

@@ -8,7 +8,7 @@ Nada: **modern, terang, akademik**. Tujuan: nyaman dibaca siswa/guru, terlihat r
 - Satu aksen utama; warna lain hanya pendukung.
 - Hirarki jelas: judul > ringkasan > isi > metadata.
 - Mobile-first; desktop tetap lega.
-- Aksesibel: kontras cukup, fokus keyboard terlihat, target sentuh cukup besar.
+- Aksesibel: kontras cukup, fokus keyboard terlihat, target sentuh cukup besar. Kontras teks di atas warna aksen/CTA (termasuk tema Gelap) wajib lolos audit.
 
 ## 2. Token warna (Varian A — Indigo akademik + Teal pendukung)
 
@@ -17,7 +17,7 @@ Peran warna:
 - **Teal** = pendukung identitas AI/info (badge/ikon/highlight), bukan CTA utama.
 - Badge kelas mempertahankan makna warna stabil.
 
-Token utama (default `terang` / Indigo Akademik):
+Token utama (tema `terang` / Indigo Akademik, default preferensi: **Sistem**):
 
 ```css
 :root,
@@ -33,6 +33,7 @@ Token utama (default `terang` / Indigo Akademik):
   --color-accent-soft: #e0e7ff;
   --color-focus: #4f46e5;
   --color-hero-glow: rgba(55, 48, 163, 0.10);
+  --color-on-accent: #ffffff;    /* teks/ikon di atas accent/CTA */
 }
 ```
 
@@ -51,6 +52,7 @@ Token `gelap` (wajib audit kontras):
   --color-accent-soft: #1e2342;
   --color-focus: #a5b4fc;
   --color-hero-glow: rgba(129, 140, 248, 0.14);
+  --color-on-accent: #0b1220;    /* teks gelap di atas accent terang */
 }
 ```
 
@@ -61,7 +63,7 @@ Tema lain (Kertas/Laut/Hutan/Ungu/Pink) tetap identitasnya, tetapi harus memakai
 - Sans UI/isi: font sans modern yang bersih (mis. Plus Jakarta Sans / Source Sans 3 / Inter, pilih satu yang konsisten).
 - Monospace: untuk kode/command (mis. JetBrains Mono).
 - Ukuran isi nyaman (16–18px), line-height 1.7 untuk artikel.
-- Heading tegas, tidak dekoratif berlebihan.
+- Heading tegas, tidak dekoratif berlebihan (H1/H2 punya bobot jelas, mis. 700+).
 
 ## 4. Komponen UI
 
@@ -69,9 +71,9 @@ Tema lain (Kertas/Laut/Hutan/Ungu/Pink) tetap identitasnya, tetapi harus memakai
 - **Header HP (≤640px)**: **satu baris** — brand di kiri; di kanan hanya dua tombol bulat 40px: Cari ikon-saja (`aria-label` Cari/Search) dan hamburger. `.nav-right` `flex: 0 0 auto; flex-basis: auto; flex-direction: row-reverse; align-items: center; gap: 0.5rem`; `.nav` `flex-wrap: nowrap; align-items: center; padding: 0.55rem 0` (saat scrolled `0.4rem 0`). `.nav-tools` dibuat transparan tanpa border/padding di HP; `.nav-tools-sep`, `.nav-tools .lang-switch`, dan `.nav-tools .theme-picker` disembunyikan (`display: none`) — toggle bahasa ID/EN dan pemilih tema pindah ke drawer. Tinggi header ±58px. Desktop/tablet (>640px) tidak berubah (search + ID/EN + tema tetap di header).
 - **Search global header**: desktop/tablet boleh menampilkan form pencarian ringkas (`form method="get" action="/cari/?q="`) dengan input `name="q"` dan tombol submit ikon/label; submit mengarah ke halaman `/cari/` (client-side). Di HP (≤640px) form input disembunyikan dan diganti ikon Cari saja (link ke `/cari/`) agar header tetap 1 baris. Placeholder/label harus bilingual (ID/EN).
 - **Hamburger drawer (mobile ≤640px)**: tombol hamburger bulat di ujung kanan header HP; klik buka panel slide-in dari kanan yang menutupi seluruh layar (on top, tidak terpotong header). Drawer berisi semua link navigasi + section **Pengaturan** di bawah (toggle bahasa ID/EN dan pemilih tema), dipisah garis. Drawer punya `padding-top: 3.25rem` dan tombol tutup bulat 40px agar tidak menimpa link pertama. Tutup via tombol X, klik di luar drawer (overlay), atau tombol ESC. Menggunakan token warna tema agar konsisten di semua tema. Aksesibilitas: `aria-expanded`, `aria-hidden`, `aria-controls`, `aria-label`, dan mencegah scroll body saat drawer terbuka.
-- **Hero beranda**: nama situs + tagline + 2 CTA (Baca Artikel, Lihat Kegiatan).
-- **Learning Path / Jalur Belajar (beranda)**: section ringkas setelah pintasan kelas/topik. Tampilkan 3–4 jalur (mis. Kelas X, XI, XII, AI/Praktik Guru) sebagai kartu/link ringkas dengan 1 kalimat konteks + CTA ke `/mulai/` atau halaman kelas/topik terkait. Jangan menduplikasi daftar panjang `/mulai/`; fokus pada orientasi cepat.
-- **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik; artikel tutorial menampilkan badge `Tutorial`.
+- **Hero beranda**: nama situs + tagline + 2 CTA (Baca Artikel, Lihat Kegiatan) + satu blok pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan). Jangan ulangi blok pintasan yang sama di section terpisah; ringkasan situs cukup 1 kalimat/panel ringkas.
+- **Tombol/CTA**: warna latar pakai `--color-accent`; warna teks/ikon pakai `--color-on-accent` (bukan putih hardcoded) agar kontras aman di semua tema.
+- **Kartu posting**: judul, deskripsi, tanggal, badge jenis/kelas/topik; artikel tutorial menampilkan badge `Tutorial`. Kartu listing kegiatan boleh memakai layout horizontal di desktop (gambar kiri, teks kanan) atau thumbnail dengan tinggi terbatas agar gambar portrait/sertifikat tidak mendominasi; di mobile tetap stack.
 - **Badge kelas**:
   - X: hijau lembut
   - XI: biru lembut
@@ -81,9 +83,10 @@ Tema lain (Kertas/Laut/Hutan/Ungu/Pink) tetap identitasnya, tetapi harus memakai
 - **Callout**: Tujuan belajar, Catatan penting, Perlu verifikasi, Latihan.
 - **Tutorial**: gunakan callout/label jelas untuk Prasyarat, Alat & bahan, Hasil yang diharapkan, Perhatian/keamanan; langkah bernomor (`### Langkah N — ...`), blok kode untuk perintah, screenshot/foto bukti langkah dengan caption atribusi.
 - **Blok kode**: kontras baik, tombol salin (opsional).
-- **TOC**: untuk artikel panjang (h2/h3, `<details open>`). Halaman detail artikel juga menampilkan tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait (maks. 3).
+- **TOC**: untuk artikel panjang (h2/h3, `<details>`, default tertutup agar tidak mendorong konten; boleh dibuka). Halaman detail artikel juga menampilkan tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait (maks. 3).
 - **Footer**: band `var(--color-surface)` + glow `--color-hero-glow`, border atas aksen + garis gradien tipis. Grid 3 kolom: brand lockup (`.brand-mark` + nama + sub) + deskripsi + CTA pill "Cari Artikel →" (`/cari/`); kolom **Halaman/Pages** (Beranda, Artikel, Kegiatan, Tentang) berupa grid 2×2 chip hover `--color-accent-soft` + panah (1 kolom di HP); kolom **Tautan/Links** berupa pill RSS & GitHub dengan ikon SVG inline. Bottom bar: `© {tahun} {siteName}` otomatis (kiri) + tombol pill "Kembali ke atas ↑" ke `#top` (kanan), menumpuk vertikal di HP. Semua teks footer di `i18n.ts`.
 - **Filter/listing**: chip filter dan pager harus nyaman disentuh (tinggi target ~40px, gap cukup). Listing artikel pakai grid responsif 2–3 kolom + paginasi; jangan infinite scroll. Back-to-top tetap di footer (hindari floating button yang menutupi konten).
+- **Tabel**: tabel lebar boleh scroll horizontal, tetapi harus ada indikator visual bahwa tabel bisa digeser (mis. label “Geser →”/“Scroll →” atau shadow tepi).
 - **Share/detail**: halaman detail artikel/kegiatan boleh punya tombol share statis (Salin tautan, WhatsApp, Telegram, X) tanpa SDK/tracker pihak ketiga. Tombol harus jelas, bisa keyboard, target sentuh nyaman, dan menggunakan URL kanonik saat ini.
 - **Roadmap/unduhan/progres**: halaman `/mulai/` dapat memakai checklist progres lokal (localStorage) dengan label jelas dan tombol reset; tanpa akun. Artikel tutorial boleh menampilkan section “Berkas unduhan” (nama, format, deskripsi, lisensi). Related posts tampil di artikel; kegiatan boleh menampilkan related sederhana.
 
