@@ -62,15 +62,15 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 
 ## Struktur halaman
 
-- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan), posting terbaru (kegiatan + artikel).
+- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan), section **Jalur Belajar / Learning Path** ringkas (tautan ke `/mulai/`, tidak duplikatif), posting terbaru (kegiatan + artikel).
 - `/mulai/` Panduan "Mulai di Sini" (jalur belajar kurasi: Kelas X/XI/XII, AI, praktik cepat, untuk guru).
 - `/tentang/` Profil Daniarsyah (Nate): alasan situs, prinsip penulisan, isi situs, catatan sumber; fokus profesional (personal singkat opsional).
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
-- `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.) dengan pintasan filter cepat; detail `/artikel/YYYY/MM/<slug>/`.
+- `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.) dengan pintasan filter cepat; detail `/artikel/YYYY/MM/<slug>/`. **Jangan infinite scroll** (pertahankan paginasi).
 - `/daftar-isi/` daftar isi artikel kompak, dikelompokkan per Kelas → Elemen; **dibangkitkan otomatis dari content collection** (setiap posting baru ikut muncul saat build, tanpa edit manual).
 - `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/`, `/kelas/umum/` arsip per kelas + ringkasan jumlah per elemen kurikulum.
 - `/topik/` indeks semua topik; `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
-- `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags) dengan highlight + konteks heading + query `?q=`; `/en/cari/` versi Inggris.
+- `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags) dengan highlight + konteks heading + query `?q=`; `/en/cari/` versi Inggris. Header boleh menyediakan **form search global `GET` ke `/cari/?q=` di desktop/tablet**; **HP (≤640px) tetap ikon Cari saja + hamburger** (header 1 baris).
 - Navigasi header: menu `Kelas` memakai submenu (X/XI/XII/Umum) agar header tetap lega.
 - Semua halaman di atas tersedia dalam versi Inggris di `/en/...`.
 - `/rss.xml`, sitemap, 404.
@@ -98,7 +98,7 @@ Nada: **modern, terang, akademik**. Detail token/komponen: `references/gaya-visu
 - Sans modern untuk UI/isi; monospace untuk kode.
 - Mobile-first, kontras cukup, fokus keyboard jelas, hormati `prefers-reduced-motion`.
 - **Tema**: sediakan pemilih tema berbasis token CSS (minimal terang + gelap; standar proyek Nate: **8 tema** — Terang, Kertas, Laut, Hutan, Ungu, Pink, Kuning, Gelap) dengan penyimpanan `localStorage` dan shortcut `T`.
-- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow.
+- **Responsif**: wajib diuji di tablet (<=980px) dan HP (<=640px, <=420px); nav HP memakai hamburger drawer dengan header 1 baris (brand + Cari ikon-saja & hamburger bulat; ID/EN & Tema di drawer bagian Pengaturan); gambar/tabel/kode tidak overflow. Chip filter/pager/link kartu harus mudah disentuh (target nyaman ~40px); pertahankan paginasi (bukan infinite scroll); tombol "Kembali ke atas" tetap di footer (jangan tambah floating button yang menutupi konten).
 - **Gambar**: SVG orisinal untuk diagram; untuk artikel topik nyata wajib tambah ≥1 foto real berlisensi/karya sendiri (empiris) + caption kredit; lisensi tidak jelas jangan disimpan (detail: `references/gaya-visual.md`).
 
 ## Workflow desain → posting

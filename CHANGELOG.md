@@ -1,5 +1,12 @@
 # Changelog — skill-website-nate
 
+## 0.15.0 — 2026-12-31
+
+- Beranda: tambah pola section **Jalur Belajar / Learning Path** ringkas (tautan ke `/mulai/`, tidak duplikatif) di struktur halaman.
+- Header search: desktop/tablet boleh memakai form global `GET` ke `/cari/?q=`; HP (≤640px) tetap ikon Cari saja + hamburger (header 1 baris).
+- Listing artikel: tegaskan grid 2–3 kolom + paginasi; **tanpa infinite scroll**. Filter/pager harus nyaman disentuh (~40px), back-to-top tetap di footer.
+- Sinkronisasi aturan di `SKILL.md`, `references/arsitektur.md`, dan `references/gaya-visual.md`.
+
 ## 0.14.0 — 2026-12-30
 
 - Tambah halaman `/mulai/` (Start Here, ID/EN) sebagai panduan belajar kurasi; tautan dari beranda/footer/Tentang.

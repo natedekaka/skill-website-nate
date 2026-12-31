@@ -77,17 +77,17 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 
 ## 3. Rute & perilaku
 
-- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan), daftar posting terbaru.
+- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan), section "Jalur Belajar / Learning Path" ringkas (tautan ke `/mulai/`), daftar posting terbaru.
 - `/mulai/`: panduan belajar kurasi (jalur Kelas X/XI/XII, AI aman, praktik cepat, untuk guru) dengan tautan ke materi yang sudah ada.
 - `/tentang/`: bio profesional utama + alasan/prinsip/isi situs; personal singkat opsional.
 - `/kegiatan/`: daftar semua kegiatan, terbaru dulu.
-- `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman) + pintasan filter cepat (kelas/AI/tutorial/topik).
+- `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman) + pintasan filter cepat (kelas/AI/tutorial/topik). Pertahankan paginasi; jangan infinite scroll.
 - `/daftar-isi/`: daftar isi artikel kompak per Kelas → Elemen (dibangkitkan otomatis dari content collection).
 - `/kelas/x|xi|xii|umum/`: filter `kelas` + ringkasan jumlah artikel/tutorial/elemen.
 - `/topik/`: indeks semua topik.
 - `/topik/ai/`: filter topik/tag `ai`.
 - `/topik/<topik>/`: filter topik lain.
-- `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags) dengan highlight, konteks heading, dan query URL `?q=`; `/en/cari/` memakai `search-en.json.ts`.
+- `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags) dengan highlight, konteks heading, dan query URL `?q=`; `/en/cari/` memakai `search-en.json.ts`. Header boleh menyediakan form search global `GET` ke `/cari/?q=` di desktop/tablet; HP (≤640px) tetap ikon Cari saja.
 - Semua rute punya pasangan `/en/...` (bahasa Inggris).
 - Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3), tag, navigasi artikel sebelumnya/berikutnya, dan artikel terkait.
 - `/rss.xml`: feed posting terbaru.
@@ -108,7 +108,7 @@ Header: Beranda, Artikel, Kelas (X/XI/XII/Umum), AI, Kegiatan, Tentang.
 Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub, hak cipta.
 
 - **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
-- **Header HP single-row**: pada ≤640px, `.nav` menjadi satu baris (`flex-wrap: nowrap; align-items: center; padding: 0.55rem 0`), brand di kiri, `.nav-right` `flex: 0 0 auto; flex-basis: auto; row-reverse` berisi `.nav-tools` (hanya Cari ikon-saja; lang-switch & theme-picker header disembunyikan) dan `.nav-toggle` bulat 40px di kanan. `.nav-right > nav` dan `.nav-links` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Desktop/tablet tidak berubah.
+- **Header HP single-row**: pada ≤640px, `.nav` menjadi satu baris (`flex-wrap: nowrap; align-items: center; padding: 0.55rem 0`), brand di kiri, `.nav-right` `flex: 0 0 auto; flex-basis: auto; row-reverse` berisi `.nav-tools` (hanya Cari ikon-saja; lang-switch & theme-picker header disembunyikan) dan `.nav-toggle` bulat 40px di kanan. `.nav-right > nav` dan `.nav-links` disembunyikan di HP (link pindah ke drawer). Pencarian ikon-saja tetap punya `aria-label` dan target ≥40px. Desktop/tablet boleh menampilkan form search global (`GET` ke `/cari/?q=`) di header; input ini disembunyikan di HP agar header tetap 1 baris.
 - **Pengaturan di drawer + sinkronisasi tema**: drawer memuat link navigasi lalu `.drawer-settings` (Bahasa + `ThemePicker` dengan prop `id="theme-select-drawer"`). `ThemePicker` menerima prop `id` agar ID select unik, dan script inisialisasinya memakai guard global `window.__siteThemeInit` + inisialisasi `DOMContentLoaded`: satu listener `T`, `querySelectorAll('.theme-select')` disinkronkan saat tema berubah. Drawer memakai `padding-top: 3.25rem` + tombol tutup bulat agar tidak menimpa link pertama.
 - **Footer**: grid 3 kolom (brand 1.7fr + Halaman 1fr + Tautan 1fr); `#top` dipasang di `<body>`; teks footer (Halaman/Tautan/CTA/Back to top/Pengaturan) di `i18n.ts`; animasi hover dimatikan pada `prefers-reduced-motion`.
 
