@@ -76,6 +76,11 @@ Jelaskan inti konsep seperlunya (singkat) agar langkah bisa dipahami.
 
 Jika semua cek terpenuhi, tutorial berhasil.
 
+## Berkas unduhan (opsional)
+
+<!-- Hapus section ini jika tidak ada file unduhan. Simpan file di public/files/<slug>/ (karya sendiri/lisensi jelas). -->
+- [Nama file (PDF/CSV/ODS)](/files/<slug>/nama-file.ext) — deskripsi singkat. *Lisensi/sumber: karya sendiri / ....*
+
 ## Troubleshooting / kesalahan umum
 
 - **Gejala:** [masalah] → **Penyebab:** [kemungkinan] → **Solusi:** [langkah perbaikan].

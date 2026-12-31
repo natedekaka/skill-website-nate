@@ -1,5 +1,11 @@
 # Changelog — skill-website-nate
 
+## 0.18.0 — 2026-12-31
+
+- Roadmap `/mulai/`: boleh checklist progres lokal (localStorage) tanpa backend.
+- Konten: pola berkas unduhan statis (`public/files/<slug>/`) untuk tutorial/praktik; video default YouTube (Loom hanya tautan biasa).
+- Detail: related posts untuk kegiatan + pola section unduhan.
+
 ## 0.17.0 — 2026-12-31
 
 - SEO: kunci penggunaan JSON-LD Schema.org (`WebSite` + `SearchAction`, `BreadcrumbList`, `BlogPosting`/`Article`) berbasis data nyata.
