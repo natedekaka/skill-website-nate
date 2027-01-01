@@ -77,8 +77,8 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 
 ## 3. Rute & perilaku
 
-- `/` Beranda: profil singkat Nate, CTA "Mulai di Sini", satu blok pintasan Kelas X/XI/XII/AI (jumlah + topik unggulan, tidak diulang), ringkasan singkat situs, daftar posting terbaru.
-- `/mulai/`: roadmap/panduan belajar kurasi (jalur Kelas X/XI/XII, AI aman, praktik cepat, untuk guru) dengan tautan ke materi yang sudah ada. Boleh ada checklist progres lokal (localStorage) tanpa backend.
+- `/` Beranda: hero ringkas (profil Nate + CTA utama "Mulai Belajar" ke `/mulai/`), section jalur belajar unggulan (4 kartu, link ke `/mulai/`), "Jelajah Cepat" (chip kelas/topik), artikel terbaru dibatasi (1+3), tentang singkat. Beranda adalah pintu arah, bukan feed panjang.
+- `/mulai/`: panduan jalur belajar berurutan (6 jalur: Spreadsheet X, Python XI, IoT Wokwi XII, AI untuk belajar, Keamanan digital, Web dari nol). Tiap jalur punya estimasi, langkah 1–n dengan link artikel nyata, "Lanjutan (opsional)", dan CTA "Mulai langkah 1". Boleh ada checklist progres lokal (localStorage) tanpa backend.
 - `/tentang/`: bio profesional utama + alasan/prinsip/isi situs; personal singkat opsional.
 - `/kegiatan/`: daftar semua kegiatan, terbaru dulu.
 - `/artikel/`: daftar semua artikel, terbaru dulu (paginasi 24/halaman) + pintasan filter cepat (kelas/AI/tutorial/topik). Pertahankan paginasi; jangan infinite scroll.
@@ -89,7 +89,7 @@ Catatan: gambar per posting disimpan di `public/images/<koleksi>/<slug>/`, bukan
 - `/topik/<topik>/`: filter topik lain.
 - `/cari/`: pencarian client-side (indeks `search-id.json.ts`; judul, deskripsi, heading H2/H3, kelas, topik, tags) dengan highlight, konteks heading, dan query URL `?q=`; `/en/cari/` memakai `search-en.json.ts`. Header boleh menyediakan form search global `GET` ke `/cari/?q=` di desktop/tablet; HP (≤640px) tetap ikon Cari saja.
 - Semua rute punya pasangan `/en/...` (bahasa Inggris).
-- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan TOC (h2/h3, default tertutup/mobile-first), tag, navigasi artikel sebelumnya/berikutnya, artikel terkait, dan tombol share statis. Halaman kegiatan menampilkan posting terkait sederhana. Berkas unduhan (opsional) ditautkan dari konten ke `public/files/<slug>/...`.
+- Detail artikel/kegiatan: `/artikel/YYYY/MM/<slug>/`, `/kegiatan/YYYY/MM/<slug>/` (+ `/en/...`). Referensi artikel dirender otomatis dari frontmatter `sumber` (heading `Referensi`/`References`); halaman artikel menampilkan breadcrumb (`Beranda / Artikel / Kelas`), kotak seri "Bagian X dari Y" bila frontmatter `seri` ada, TOC (h2/h3, default tertutup/mobile-first), tag, navigasi artikel sebelumnya/berikutnya, artikel terkait, dan tombol share statis. Halaman kegiatan menampilkan posting terkait sederhana. Berkas unduhan (opsional) ditautkan dari konten ke `public/files/<slug>/...`.
 - `/rss.xml`: feed posting terbaru.
 - 404: ramah, ada tautan balik ke beranda.
 
@@ -104,7 +104,7 @@ Empat koleksi: `kegiatan`, `artikel`, `kegiatanEn`, `artikelEn` (didefinisikan d
 
 ## 5. Navigasi
 
-Header: Beranda, Artikel, Kelas (X/XI/XII/Umum), AI, Kegiatan, Tentang.
+Header: Beranda, Artikel (link langsung), Kelas (submenu X/XI/XII/Umum), AI, Kegiatan, Tentang. Daftar Isi mudah diakses dari halaman Artikel dan footer.
 Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub, hak cipta.
 
 - **Drawer mobile diletakkan di luar `<header>`**: overlay dan panel drawer adalah sibling langsung setelah `</header>`, bukan di dalam header. Alasan: `.site-header` menggunakan `backdrop-filter` yang menciptakan containing block baru, sehingga `position: fixed` pada elemen di dalam header akan relatif terhadap header, bukan viewport. Dengan diletakkan di luar header, drawer tampil on top sepenuh layar dan tidak terpengaruh sticky/overflow header.
@@ -140,5 +140,5 @@ Footer: nama situs, deskripsi singkat, pintasan halaman/topik/kelas, RSS, GitHub
 
 ## 9. Fitur Tema & Responsif (Standar Baru)
 
-- **Sistem Tema**: 7 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap) dengan token CSS (`--color-*` di `src/styles/tokens.css`), tersimpan di `localStorage` (`site-theme`), pemilih dropdown di header (desktop) / drawer bagian Pengaturan (HP), tombol siklus `T`, dan script anti-flash di `<head>`.
+- **Sistem Tema**: 8 tema (Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap, Bound) dengan token CSS (`--color-*` di `src/styles/tokens.css`), tersimpan di `localStorage` (`site-theme`), pemilih dropdown di header (desktop) / drawer bagian Pengaturan (HP), tombol siklus `T`, dan script anti-flash di `<head>`.
 - **Responsivitas**: Desain mobile-first dengan breakpoint teruji untuk Tablet (`<=980px`) dan HP (`<=640px` dan `<=420px`), navigasi HP memakai hamburger drawer + header 1 baris (brand + Cari & hamburger bulat; ID/EN & tema di drawer bagian Pengaturan), footer responsif (3→2→2 kolom), serta elemen gambar/tabel/kode yang aman dan tidak overflow.

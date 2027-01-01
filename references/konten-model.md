@@ -43,6 +43,11 @@ kelas: "X" # X | XI | XII | Umum
 elemen: "BK" # BK | TIK | SK | JKI | AD | AP | DSI | PLB | AI-Umum | Lainnya
 topik: ["ai", "literasi-ai"]
 tags: ["informatika-sma", "ai"]
+seri: # opsional, untuk seri berurutan
+  id: "python-dasar-pemula" # stabil, sama ID/EN
+  judul: "Dasar Pemrograman Python untuk Pemula" # diterjemahkan di EN
+  bagian: 1
+  total: 7
 sumber:
   - nama: "Kemendikdasmen - ..."
     url: "https://..."
@@ -59,6 +64,7 @@ draft: false
 - `kelas` wajib: `X`, `XI`, `XII`, atau `Umum`.
 - `elemen`: pilih kode mapel yang relevan (`BK | TIK | SK | JKI | AD | AP | DSI | PLB`) atau `Lainnya`; khusus artikel AI Umum (`kelas: "Umum"`) gunakan `AI-Umum`. Jangan memakai kode `"AI"` (tidak ada di daftar elemen).
 - `topik` minimal 1 item; artikel AI wajib menyertakan `ai`.
+- `seri` opsional (untuk artikel berurutan): `{ id, judul, bagian, total }`. `id` stabil dan sama di ID/EN; `judul` diterjemahkan; `bagian`/`total` integer positif. Bila dipakai, tampilkan konteks seri di halaman artikel (navigasi "Bagian X dari Y").
 - `sumber` wajib minimal 1 untuk artikel (kecuali catatan refleksi yang tidak mengklaim fakta kurikulum — tetap disarankan). Setiap item wajib punya `nama` dan `url` valid.
 - **Referensi dirender otomatis** oleh halaman detail dari frontmatter `sumber` (heading `Referensi`/`References`). Jangan menulis `## Referensi`/`## References` atau daftar referensi manual di body Markdown — akan menghasilkan heading ganda.
 - `publishedAt` opsional; wajib diisi dan unik (ISO UTC, mis. `"2026-12-24T12:00:00Z"`) bila beberapa posting berbagi `date` yang sama — dicek `npm run check:order` (bagian dari `npm run build`).

@@ -40,6 +40,7 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 - [ ] Sumber dicantumkan di frontmatter `sumber` (nama + URL valid + catatan).
 - [ ] Tidak ada `## Referensi`/`## References` manual di body (referensi dirender otomatis dari `sumber`; cek tidak ada heading ganda di build).
 - [ ] Ada minimal 1–2 tautan internal ke artikel/kegiatan terkait yang sudah ada (path relatif, relevan; jangan menambah klaim baru).
+- [ ] Bila artikel bagian dari seri berurutan: isi frontmatter `seri` (`id` stabil sama ID/EN, `judul` diterjemahkan, `bagian`, `total`) agar kotak "Bagian X dari Y" tampil.
 - [ ] Sumber resmi Kemendikdasmen diprioritaskan untuk materi kurikulum SMA.
 - [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
 - [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.

@@ -65,8 +65,8 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 
 ## Struktur halaman
 
-- `/` Beranda: hero singkat (profil Nate + CTA Mulai di Sini), satu blok pintasan Kelas X/XI/XII & topik AI (jumlah + topik unggulan, tidak diulang), ringkasan singkat situs, posting terbaru (artikel + kegiatan).
-- `/mulai/` Panduan "Mulai di Sini" / roadmap belajar (jalur kurasi: Kelas X/XI/XII, AI, praktik cepat, untuk guru). Boleh ada checklist progres lokal (localStorage) yang non-invasif; tanpa akun/backend.
+- `/` Beranda: hero ringkas (profil Nate + CTA utama “Mulai Belajar” ke `/mulai/`, CTA sekunder Artikel/Cari), section “Mulai dari Jalur Belajar” (4 jalur unggulan + link ke `/mulai/`), “Jelajah Cepat” (chip kelas/topik), artikel terbaru dibatasi (1 unggulan + 3), tentang singkat. Beranda adalah pintu arah, bukan feed panjang.
+- `/mulai/` Panduan "Mulai di Sini": 6 jalur belajar berurutan (mis. Spreadsheet X, Python XI, IoT Wokwi XII, AI untuk belajar, Keamanan digital, Web dari nol). Tiap jalur punya estimasi, langkah 1–n dengan link artikel nyata, “Lanjutan (opsional)”, dan CTA “Mulai langkah 1”. Boleh ada checklist progres lokal (localStorage) yang non-invasif; tanpa akun/backend.
 - `/tentang/` Profil Daniarsyah (Nate): alasan situs, prinsip penulisan, isi situs, catatan sumber; fokus profesional (personal singkat opsional).
 - `/kegiatan/` daftar kegiatan; detail `/kegiatan/YYYY/MM/<slug>/`.
 - `/artikel/` daftar artikel (paginasi, 24/halaman: `/artikel/`, `/artikel/2/`, dst.) dengan pintasan filter cepat; detail `/artikel/YYYY/MM/<slug>/`. **Jangan infinite scroll** (pertahankan paginasi).
@@ -74,7 +74,7 @@ Detail teknis: `references/arsitektur.md`. Untuk scaffold/deploy/QA umum pakai `
 - `/kelas/x/`, `/kelas/xi/`, `/kelas/xii/`, `/kelas/umum/` arsip per kelas + ringkasan jumlah per elemen kurikulum.
 - `/topik/` indeks semua topik; `/topik/ai/` dan `/topik/<topik>/` (topik/tag).
 - `/cari/` pencarian client-side (judul, deskripsi, heading, kelas, topik, tags) dengan highlight + konteks heading + query `?q=`; `/en/cari/` versi Inggris. Header boleh menyediakan **form search global `GET` ke `/cari/?q=` di desktop/tablet**; **HP (≤640px) tetap ikon Cari saja + hamburger** (header 1 baris).
-- Navigasi header: menu `Kelas` memakai submenu (X/XI/XII/Umum) agar header tetap lega.
+- Navigasi header: `Artikel` adalah link langsung ke `/artikel/`; `Kelas` memakai submenu (X/XI/XII/Umum). Daftar Isi tetap mudah diakses dari halaman Artikel dan footer.
 - Semua halaman di atas tersedia dalam versi Inggris di `/en/...`.
 - `/rss.xml`, sitemap, 404.
 
@@ -89,8 +89,9 @@ Skema frontmatter dan contoh ada di `references/konten-model.md`.
 
 Ringkas:
 - **Kegiatan**: `title, date, publishedAt?, description, jenis, tags, image?, draft`
-- **Artikel**: `title, date, publishedAt?, description, kelas (X|XI|XII|Umum), elemen, topik, tags, sumber[], image?, draft`
+- **Artikel**: `title, date, publishedAt?, description, kelas (X|XI|XII|Umum), elemen, topik, tags, sumber[], image?, draft, seri?`
 - `publishedAt` (opsional, ISO UTC mis. `"2026-12-24T12:00:00Z"`): **wajib unik** bila beberapa posting berbagi `date` yang sama; `npm run build` menjalankan `npm run check:order` dan gagal bila ada tie.
+- `seri` (opsional, untuk seri berurutan): `id` (stabil, sama ID/EN), `judul` (diterjemahkan), `bagian`, `total`. Halaman artikel menampilkan kotak seri “Bagian X dari Y” bila ada.
 - Referensi artikel **dirender otomatis** dari frontmatter `sumber` (heading `Referensi`/`References`); jangan menulis `## Referensi` di body Markdown.
 
 ## Gaya visual
