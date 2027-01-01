@@ -185,7 +185,7 @@ Contoh:
 
 ## 9. Sistem Tema (Terintegrasi)
 
-Situs mendukung **7 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
+Situs mendukung **8 tema** yang dapat diganti pengguna via dropdown di header (desktop), drawer bagian **Pengaturan** (HP ≤640px), atau menekan tombol `T`:
 1. **Terang** (Default, indigo akademik)
 2. **Kertas** (Warm paper, aksen amber)
 3. **Laut** (Soft blue, aksen blue)
@@ -193,6 +193,7 @@ Situs mendukung **7 tema** yang dapat diganti pengguna via dropdown di header (d
 5. **Ungu** (Aksen ungu)
 6. **Pink** (Aksen pink)
 7. **Gelap** (Dark slate, aksen indigo terang)
+8. **Bound** (Dark teal-ink, aksen emas `#ffce00` + cyan fokus; terinspirasi palet Omarchy Bound)
 
 Pilihan tema disimpan otomatis di `localStorage` kunci `site-theme`.
 

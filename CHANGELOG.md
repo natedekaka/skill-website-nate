@@ -1,5 +1,10 @@
 # Changelog — skill-website-nate
 
+## 0.20.0 — 2026-12-31
+
+- Tambah tema **Bound** (dark teal-ink, aksen emas `#ffce00`, fokus cyan `#00e8d4`; palet terinspirasi tema Omarchy Bound). Standar tema menjadi 8: Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap, Bound.
+- Tema gelap (Gelap, Bound) wajib lolos audit kontras (termasuk teks di atas warna aksen/CTA).
+
 ## 0.19.0 — 2026-12-31
 
 - Hapus tema **Kuning** (terlalu mirip dengan Kertas); tema standar menjadi 7: Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap.
