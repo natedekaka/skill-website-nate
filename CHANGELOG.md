@@ -1,5 +1,9 @@
 # Changelog — skill-website-nate
 
+## 0.21.0 — 2027-01-01
+
+- Kualitas konten: tambah aturan/ceklist **tautan internal** (minimal 1–2 link relatif ke artikel/kegiatan terkait yang sudah ada, relevan, tanpa menambah klaim) di `SKILL.md` (Definisi selesai) dan `references/posting-sop.md` (alur + checklist artikel).
+
 ## 0.20.0 — 2026-12-31
 
 - Tambah tema **Bound** (dark teal-ink, aksen emas `#ffce00`, fokus cyan `#00e8d4`; palet terinspirasi tema Omarchy Bound). Standar tema menjadi 8: Terang, Kertas, Laut, Hutan, Ungu, Pink, Gelap, Bound.

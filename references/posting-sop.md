@@ -11,7 +11,7 @@
    - `content/kegiatan/YYYY/MM/<slug>.md`
    - `content/artikel/YYYY/MM/<slug>.md`
 4. **Salin template** dari `templates/`.
-5. **Tulis isi** dengan struktur yang disarankan (referensi artikel cukup di frontmatter `sumber`, jangan tulis `## Referensi` di body).
+5. **Tulis isi** dengan struktur yang disarankan (referensi artikel cukup di frontmatter `sumber`, jangan tulis `## Referensi` di body). Sisipkan minimal 1–2 tautan internal ke artikel/kegiatan terkait yang sudah ada (path relatif, relevan; jangan menambah klaim baru).
 6. **Pilih video (artikel)**: sematkan minimal 1 video YouTube yang relevan/kredibel (link biasa baris sendiri, embed otomatis `youtube-nocookie`) + catatan akses; jika tidak ada yang layak, beri `Perlu verifikasi: video belum ditambahkan` dan minta keputusan pengguna.
 7. **Pilih foto real (artikel topik nyata)**: selain SVG diagram, sertakan minimal 1 foto real berlisensi jelas/karya sendiri yang relevan (bukti/konteks empiris). Simpan lokal, beri caption atribusi lengkap (penulis/sumber, URL, lisensi, tanggal akses). Jika tidak ada yang layak/aman atau topik murni abstrak, beri `Perlu verifikasi: foto real belum ditambahkan` + alasan dan minta keputusan pengguna sebelum publish.
 8. **Terjemahkan EN**: versi Inggris di `content/en/...` (path & slug sama, `lang: en`), lalu `npm run check:i18n -- --strict`.
@@ -39,6 +39,7 @@ Catatan: `/daftar-isi/` dan paginasi `/artikel/` dibangkitkan otomatis dari cont
 - [ ] `topik` berisi `ai` bila artikel AI.
 - [ ] Sumber dicantumkan di frontmatter `sumber` (nama + URL valid + catatan).
 - [ ] Tidak ada `## Referensi`/`## References` manual di body (referensi dirender otomatis dari `sumber`; cek tidak ada heading ganda di build).
+- [ ] Ada minimal 1–2 tautan internal ke artikel/kegiatan terkait yang sudah ada (path relatif, relevan; jangan menambah klaim baru).
 - [ ] Sumber resmi Kemendikdasmen diprioritaskan untuk materi kurikulum SMA.
 - [ ] Sumber AI/kekinian mencantumkan tanggal akses/versi bila relevan.
 - [ ] Klaim yang belum pasti diberi label `Perlu verifikasi`.

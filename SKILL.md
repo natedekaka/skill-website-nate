@@ -135,6 +135,7 @@ Ikuti `references/posting-sop.md`. Ringkas:
 - Gambar punya alt text; gambar non-orisinal punya caption sumber, tanggal akses, dan lisensi.
 - Artikel topik objek/proses/perangkat nyata punya minimal 1 foto real berlisensi/karya sendiri (empiris, selain SVG diagram) dengan caption atribusi lengkap; jika tidak ada yang layak/topik abstrak, ada label `Perlu verifikasi: foto real belum ditambahkan` dan sudah dikonfirmasi ke pengguna.
 - Artikel punya minimal 1 video YouTube yang relevan/kredibel (link biasa, ter-embed `youtube-nocookie`) + catatan akses; jika tidak ada yang layak, ada label `Perlu verifikasi: video belum ditambahkan` dan sudah dikonfirmasi ke pengguna.
+- Artikel/konten memiliki minimal 1–2 tautan internal ke artikel/kegiatan terkait yang sudah ada di situs (path relatif, relevan, bukan paksaan; jangan menambah klaim baru).
 - Tutorial (format artikel) punya tujuan, prasyarat, alat/bahan, estimasi waktu, langkah berurutan bernomor (aksi + hasil yang diharapkan), verifikasi hasil, troubleshooting, dan tantangan lanjutan/ringkasan.
 - Tidak ada klaim tak terverifikasi tanpa label.
 - Tidak ada push/deploy tanpa persetujuan eksplisit pengguna.
